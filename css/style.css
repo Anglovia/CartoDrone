@@ -315,6 +315,100 @@ body {
   box-shadow: 0 10px 24px rgba(255, 255, 255, 0.3);
 }
 
+.zone-carres {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.carre {
+  position: absolute;
+  opacity: 0.95;
+  will-change: transform;
+}
+.carre-vert { background: var(--vert-vif); }
+.carre-bleu { background: var(--bleu); }
+.carre-contour {
+  background: transparent;
+  border: 3px solid #fff;
+}
+.t-s { width: 22px; height: 22px; }
+.t-m { width: 44px; height: 44px; }
+.t-l { width: 72px; height: 72px; }
+.t-haut { width: 36px; height: 92px; }
+.t-large { width: 90px; height: 38px; }
+.t-geant { width: 120px; height: 120px; }
+
+.pos-a { left: 3%; top: 6%; }
+.pos-b { left: 12%; top: 38%; }
+.pos-c { left: 5%; top: 72%; }
+.pos-d { left: 24%; top: 88%; }
+.pos-e { left: 40%; top: 4%; }
+.pos-f { left: 52%; top: 80%; }
+.pos-g { left: 66%; top: 12%; }
+.pos-h { left: 78%; top: 60%; }
+.pos-i { left: 88%; top: 8%; }
+.pos-j { left: 92%; top: 42%; }
+.pos-k { left: 85%; top: 85%; }
+.pos-l { left: 30%; top: 55%; }
+
+
+/* fond quadrille et carres flottent */
+
+.fond-grille {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--marine-fonce);
+  background-image:
+    linear-gradient(var(--ligne-grille) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ligne-grille) 1px, transparent 1px);
+  background-size: 44px 44px;
+  animation: grille-defile 24s linear infinite;
+}
+
+.flotte-a { 
+  animation: flotter-a 7s ease-in-out infinite alternate; 
+}
+.flotte-b { 
+  animation: flotter-b 9s ease-in-out infinite alternate; 
+}
+.flotte-c { 
+  animation: flotter-c 11s ease-in-out infinite alternate; 
+}
+.d1 { 
+  animation-delay: -1s; 
+}
+.d2 { 
+  animation-delay: -3s; 
+}
+.d3 { 
+  animation-delay: -5s; 
+}
+.d4 { 
+  animation-delay: -7s; 
+}
+.d5 { 
+  animation-delay: -9s; 
+}
+
+@keyframes flotter-a {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  50%  { transform: translate(26px, -34px) rotate(8deg); }
+  100% { transform: translate(-18px, 30px) rotate(-6deg); }
+}
+@keyframes flotter-b {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  50%  { transform: translate(-30px, 24px) rotate(-10deg); }
+  100% { transform: translate(22px, -36px) rotate(6deg); }
+}
+@keyframes flotter-c {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(34px, 30px) scale(1.18); }
+  100% { transform: translate(-26px, -22px) scale(0.9); }
+}
+
 /* ===== FORMULAIRES ===== */
 
 
