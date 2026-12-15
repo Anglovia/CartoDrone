@@ -487,6 +487,33 @@ body {
   border-color: var(--marine);
 }
 
+.public {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 50px 120px;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.public-bloc {
+  max-width: 340px;
+}
+
+.public-titre {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.public-texte {
+  margin-bottom: 22px;
+}
+
+.fond-marine {
+  position: relative;
+  overflow: hidden;
+  background: var(--marine);
+}
 /* ===== FORMULAIRES ===== */
 
 
