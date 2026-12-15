@@ -514,6 +514,41 @@ body {
   overflow: hidden;
   background: var(--marine);
 }
+
+.fond-bleu {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(120deg, #2d6ff0, #2257d6, #2d6ff0);
+  background-size: 200% 200%;
+  animation: degrade-anime 9s ease-in-out infinite;
+}
+
+@keyframes degrade-anime {
+  0%, 100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+
+.bandeau-texte {
+  text-align: center;
+  font-size: clamp(2rem, 8vw, 4.4rem);
+  font-weight: 800;
+  padding: 80px 14px;
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(90deg, #fff 0%, #fff 40%, var(--vert-vif) 50%, #fff 60%, #fff 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: brillance 5s linear infinite;
+}
+
+@keyframes brillance {
+  from { background-position: 150% 0; }
+  to   { background-position: -100% 0; }
+}
+
 /* ===== FORMULAIRES ===== */
 
 
