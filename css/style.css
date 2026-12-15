@@ -18,9 +18,58 @@
    ========================================================= */
 
 /* ===== VARIABLES : charte graphique ===== */
+:root {
+  --bleu: #2968eb;
+  --bleu-vif: #2d6ff0;
+  --bleu-fonce: #1f55c7;
+  --bleu-pale: #b9ccf2;
+  --marine: #282e65;
+  --marine-fonce: #1c2152;
+  --vert-vif: #39f57a;
+  --vert-logo: #73c26a;
+  --vert-ok: #1b7f37;
+  --rouge: #c0262d;
+  --orange: #a85d00;
+  --blanc: #f4f5f0;
+  --texte-sombre: #2b3050;
+  --police: Inter, "Helvetica Neue", Arial, sans-serif;
+  --hauteur-entete: 70px;
+  --largeur-max: 1200px;
+  --ombre-carte: 0 14px 34px rgba(8, 10, 40, 0.45);
+  --ligne-grille: rgba(255, 255, 255, 0.06);
+}
 
+*, ::before, ::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
 /* ===== BASE ===== */
+
+body {
+  font-family: var(--police);
+  background: var(--marine-fonce);
+  color: var(--blanc);
+  line-height: 1.6;
+  font-size: 1.0625rem;
+  overflow-x: hidden;
+}
+
+.lien-evitement {
+  position: absolute;
+  left: 10px;
+  top: -70px;
+  z-index: 3000;
+  background: var(--vert-vif);
+  color: var(--marine);
+  padding: 10px 16px;
+  font-weight: 700;
+}
+.lien-evitement:focus {
+  top: 10px;
+}
+
 
 
 /* ===== EN-TÊTE ET MENU ===== */
