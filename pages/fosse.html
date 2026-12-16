@@ -10,23 +10,28 @@
   <script src="../js/script.js" defer></script>
 </head>
 <body>
-  <header>
-    <a href="../index.html">CartoDrone</a>
-    <nav aria-label="Menu principal">
-      <ul>
-        <li><a href="../index.html">Accueil</a></li>
-        <li><a href="cartographie.html">Cartographie</a></li>
-        <li><a href="fosse.html" aria-current="page">Fosse pédologique</a></li>
-        <li><a href="analyses.html">Analyses du sol</a></li>
-        <li><a href="recommandation.html">Recommandation</a></li>
-        <li><a href="a-propos.html">À propos</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-    </nav>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+  <div class="barre-progression" id="barre-progression" aria-hidden="true"></div>
+  <header class="entete" id="entete">
+    <div class="entete-contenu">
+      <a class="logo" href="../index.html">CartoDrone</a>
+      <button class="bouton-menu" id="bouton-menu" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button>
+      <nav class="menu-principal" id="menu-principal" aria-label="Menu principal">
+        <ul class="liste-menu">
+          <li><a class="lien-menu" href="../index.html">Accueil</a></li>
+          <li><a class="lien-menu" href="cartographie.html">Cartographie</a></li>
+          <li><a class="lien-menu lien-actif" href="fosse.html" aria-current="page">Fosse pédologique</a></li>
+          <li><a class="lien-menu" href="analyses.html">Analyses du sol</a></li>
+          <li><a class="lien-menu" href="recommandation.html">Recommandation</a></li>
+          <li><a class="lien-menu" href="a-propos.html">À propos</a></li>
+          <li><a class="lien-menu" href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <h1>La fosse pédologique</h1>
+  <main id="contenu">
+    
 
     <!-- TODO :
       Expliquez comment réaliser une fosse pédologique et décrivez les horizons
@@ -34,6 +39,21 @@
       votre capsule vidéo et au moins un lien vers une ressource web fiable.
       Le détail complet va dans docs/rapport-fosse.md.
     -->
+
+    <section class="hero hero-page" id="hero">
+      <img class="image hero-photo" src="../images/" alt="Drone de cartographie en vol dans un ciel bleu">
+      <div class="hero-lueur" aria-hidden="true"></div>
+      <div class="zone-carres" aria-hidden="true">
+        <span class="carre carre-vert pos-g t-m flotte-a d1"></span>
+        <span class="carre carre-bleu pos-i t-haut flotte-b d3"></span>
+        <span class="carre carre-contour pos-e t-s flotte-c d2"></span>
+        <span class="carre carre-vert pos-k t-s flotte-b d4"></span>
+      </div>
+      <div class="hero-contenu">
+        <h1 class="hero-titre hero-titre-majuscule">La fosse pédologique</h1>
+        <p class="hero-texte">Ouvrir le sol pour lire son histoire, couche après couche.</p>
+      </div>
+    </section>
   </main>
 
   <footer>
