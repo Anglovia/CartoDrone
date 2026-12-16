@@ -690,14 +690,6 @@ body {
   color: var(--marine);
 }
 
-.pied {
-  text-align: center;
-  padding: 22px 20px;
-  background: var(--blanc);
-  color: var(--marine);
-  font-size: 0.95rem;
-} 
-
 .texte {
   max-width: 820px;
 }
@@ -980,6 +972,13 @@ body {
 }
 
 /* ===== PIED DE PAGE ===== */
+.pied {
+  text-align: center;
+  padding: 22px 20px;
+  background: var(--blanc);
+  color: var(--marine);
+  font-size: 0.95rem;
+} 
 
 
 /* ===== RESPONSIVE ===== */
