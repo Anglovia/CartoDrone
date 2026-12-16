@@ -54,6 +54,102 @@
         <p class="hero-texte">Ouvrir le sol pour lire son histoire, couche après couche.</p>
       </div>
     </section>
+
+    <section class="fond-grille section" aria-labelledby="titre-fosse">
+      <div class="zone-carres" aria-hidden="true">
+        <span class="carre carre-vert pos-a t-haut flotte-a d1"></span>
+        <span class="carre carre-bleu pos-c t-m flotte-b d2"></span>
+        <span class="carre carre-vert pos-h t-l flotte-c d3"></span>
+        <span class="carre carre-bleu pos-i t-haut flotte-a d4"></span>
+        <span class="carre carre-contour pos-e t-s flotte-b d5"></span>
+        <span class="carre carre-vert pos-k t-s flotte-a d2"></span>
+      </div>
+      <div class="conteneur">
+        <div class="titre-bloc apparition" id="apparition-1">
+          <h2 class="titre-section titre-centre" id="titre-fosse">À quoi sert une fosse ?</h2>
+        </div>
+        <p class="texte texte-centre apparition" id="apparition-2">
+          Une fosse pédologique est une tranchée creusée dans le sol pour observer son <strong>profil</strong> : la succession de couches appelées <strong>horizons</strong>. On y lit l’épaisseur de terre utile aux racines, la couleur (qui renseigne sur la matière organique et le drainage), la texture, la structure et la présence de racines. Ces observations complètent les analyses du laboratoire.
+        </p>
+        <div class="titre-bloc apparition" id="apparition-3">
+          <h2 class="titre-section titre-centre" id="titre-realiser">Réaliser la fosse</h2>
+        </div>
+        <div class="etapes-autour">
+          <ol class="etapes-colonne">
+            <li class="etape apparition apparition-gauche" id="apparition-4">
+              <span class="etape-numero" aria-hidden="true">1</span>
+              <strong class="etape-titre">Choisir l’emplacement</strong>Une zone représentative de la parcelle (aidez-vous de la carte du drone), loin des chemins, des arbres isolés, des bordures et des zones piétinées.
+            </li>
+            <li class="etape apparition apparition-gauche" id="apparition-5">
+              <span class="etape-numero" aria-hidden="true">2</span>
+              <strong class="etape-titre">Creuser</strong>Par exemple 1 m de large sur 1 m de long et 1 m de profondeur (dimensions indicatives, à adapter). Poser la terre de surface d’un côté et celle du fond de l’autre.
+            </li>
+            <li class="etape apparition apparition-gauche" id="apparition-6">
+              <span class="etape-numero" aria-hidden="true">3</span>
+              <strong class="etape-titre">Préparer la face d’observation</strong>La face éclairée par le soleil, jamais piétinée. La rafraîchir au couteau pour faire apparaître les limites entre horizons, puis y poser un mètre ruban.
+            </li>
+            </ol>
+          <img class="image visuel-central apparition apparition-zoom" id="apparition-7" src="../images/img5.jpg" alt="Coupe d’un sol montrant ses horizons superposés">
+          <ol class="etapes-colonne">
+            <li class="etape apparition apparition-droite" id="apparition-8">
+              <span class="etape-numero" aria-hidden="true">4</span>
+              <strong class="etape-titre">Décrire chaque horizon</strong>Profondeur, couleur (idéalement avec un code Munsell), texture au toucher, structure, pierres, racines, humidité.
+            </li>
+            <li class="etape apparition apparition-droite" id="apparition-9">
+              <span class="etape-numero" aria-hidden="true">5</span>
+              <strong class="etape-titre">Prélever les échantillons</strong>Un échantillon par horizon, en partant du bas pour ne pas salir les couches inférieures. Étiqueter chaque sac (parcelle, horizon, profondeur, date).
+            </li>
+            <li class="etape apparition apparition-droite" id="apparition-10">
+              <span class="etape-numero" aria-hidden="true">6</span>
+              <strong class="etape-titre">Reboucher et nettoyer</strong>Remettre la terre dans l’ordre inverse du creusement : le fond d’abord, la surface en dernier.
+            </li>
+            </ol>
+        </div>
+        <p class="note apparition" id="apparition-11"><strong>Sécurité :</strong> ne travaillez jamais seul, évitez les fosses de plus de 1,2 m sans étayage, tenez la terre extraite à distance du bord, vérifiez l’absence de canalisations enterrées et protégez la fosse ouverte pour qu’on ne puisse pas y tomber.</p>
+      </div>
+    </section>
+
+    <section class="zone-photo" aria-labelledby="titre-profil">
+      <img class="image zone-photo-fond" src="../images/img6.jpg" alt="">
+      <div class="zone-photo-voile" aria-hidden="true"></div>
+      <div class="conteneur">
+        <div class="titre-bloc apparition" id="apparition-12">
+          <h2 class="titre-section titre-centre" id="titre-profil">Explorer un profil</h2>
+        </div>
+        <div class="profil">
+          <div class="bloc-reveal apparition apparition-gauche" id="apparition-14">
+            <div class="profil-horizons" id="liste-horizons" role="group" aria-label="Horizons du sol, de la surface vers la profondeur"></div>
+          </div>
+          <div class="bloc-reveal apparition apparition-droite" id="apparition-15">
+            <div class="panneau-blanc" id="detail-horizon" aria-live="polite">
+              <h3 class="panneau-blanc-titre">Horizons du sol</h3>
+              <p>Sélectionnez un horizon pour afficher sa description. (je dois code du JavaScript ici .)</p>
+            </div>
+          </div>
+        </div>
+        <div class="bloc-reveal apparition" id="apparition-16">
+          <div class="panneau-blanc" id="texture-toucher">
+          <h3 class="panneau-blanc-titre">Deviner la texture au toucher</h3>
+          <p>La texture dépend des proportions de sable, de limon et d’argile. Humidifiez une pincée de terre et malaxez-la :</p>
+          <ul class="liste-texte">
+            <li class="liste-texte-item">
+              elle est rugueuse et ne forme pas de boudin : sol <strong>sableux</strong> ;
+            </li>
+            <li class="liste-texte-item">
+              elle est douce, un peu farineuse, et forme un boudin fragile : sol <strong>limoneux</strong> ;
+            </li>
+            <li class="liste-texte-item">
+              elle est collante et plastique, et forme un long ruban brillant : sol 
+              <strong>argileux</strong>.
+            </li>
+          </ul>
+          <p>
+            Le laboratoire donne ensuite la granulométrie exacte (voir la page 
+            <a class="lien lien-sombre" href="analyses.html">Analyses du sol</a>).</p>
+        </div>
+      </div>
+      </div>
+    </section>
   </main>
 
   <footer>
