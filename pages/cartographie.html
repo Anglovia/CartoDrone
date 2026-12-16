@@ -39,7 +39,7 @@
       Le détail complet va dans docs/rapport-cartographie.md.
     -->
     <section class="hero hero-page" id="hero">
-      <img class="image hero-photo" src="../images/" alt="Drone de cartographie en vol dans un ciel bleu" width="1600" height="900">
+      <img class="image hero-photo" src="../images/" alt="Drone de cartographie en vol dans un ciel bleu">
       <div class="hero-lueur" aria-hidden="true"></div>
       <div class="zone-carres" aria-hidden="true">
         <span class="carre carre-vert pos-g t-m flotte-a d1"></span>
@@ -95,10 +95,86 @@
           </ol>
       </div>
     </section>
+
+    <section class="zone-photo" aria-labelledby="titre-mission">
+      <img class="image zone-photo-fond" src="../images/img2.jpg" alt="">
+      <div class="zone-photo-voile" aria-hidden="true"></div>
+      <div class="conteneur">
+        <div class="titre-bloc apparition" id="apparition-10">
+          <h2 class="titre-section titre-centre" id="titre-mission">Calculez votre mission</h2>
+        </div>
+        <p class="texte texte-centre apparition" id="apparition-11">La <strong>résolution au sol (GSD)</strong> est la taille d’un pixel de la photo sur le terrain : plus le drone vole bas, plus elle est fine. Les valeurs proposées sont un exemple (capteur de 1 pouce) : remplacez-les par celles de votre drone.</p>
+        <span class="formule apparition" id="apparition-12">GSD (cm/pixel) = largeur du capteur (mm) × altitude (m) × 100 ÷ (focale (mm) × largeur de l’image (pixels))</span>
+        <div class="calcul">
+          <img class="image calcul-visuel apparition apparition-gauche" id="apparition-13" src="../images/img3.jpg" alt="Plan d’une parcelle survolée par un drone avec ses lignes de vol">
+          <div class="bloc-reveal apparition apparition-droite" id="apparition-14">
+            <form class="panneau-bleu" id="formulaire-mission" novalidate>
+            <h3 class="panneau-titre">Paramètres du vol</h3>
+            <div class="groupe-champs groupe-champs-2">
+              <div class="champ" id="bloc-mission-altitude">
+                <label class="champ-etiquette" for="mission-altitude">Altitude de vol (m)</label>
+                <input class="champ-saisie" id="mission-altitude" name="mission-altitude" type="text" inputmode="decimal" value="80">
+              </div>
+              <div class="champ" id="bloc-mission-focale">
+                <label class="champ-etiquette" for="mission-focale">Focale réelle (mm)</label>
+                <input class="champ-saisie" id="mission-focale" name="mission-focale" type="text" inputmode="decimal" value="8.8">
+              </div>
+              <div class="champ" id="bloc-mission-capteur">
+                <label class="champ-etiquette" for="mission-capteur">Largeur du capteur (mm)</label>
+                <input class="champ-saisie" id="mission-capteur" name="mission-capteur" type="text" inputmode="decimal" value="13.2">
+              </div>
+              <div class="champ" id="bloc-mission-largeur-px">
+                <label class="champ-etiquette" for="mission-largeur-px">Largeur de l’image (pixels)</label>
+                <input class="champ-saisie" id="mission-largeur-px" name="mission-largeur-px" type="text" inputmode="numeric" value="5472">
+              </div>
+              <div class="champ" id="bloc-mission-hauteur-px">
+                <label class="champ-etiquette" for="mission-hauteur-px">Hauteur de l’image (pixels)</label>
+                <input class="champ-saisie" id="mission-hauteur-px" name="mission-hauteur-px" type="text" inputmode="numeric" value="3648">
+              </div>
+              <div class="champ" id="bloc-mission-rec-long">
+                <label class="champ-etiquette" for="mission-rec-long">Recouvrement longitudinal (%)</label>
+                <input class="champ-saisie" id="mission-rec-long" name="mission-rec-long" type="text" inputmode="numeric" value="80">
+              </div>
+              <div class="champ" id="bloc-mission-rec-lat">
+                <label class="champ-etiquette" for="mission-rec-lat">Recouvrement latéral (%)</label>
+                <input class="champ-saisie" id="mission-rec-lat" name="mission-rec-lat" type="text" inputmode="numeric" value="70">
+              </div>
+            </div>
+            <button class="bouton bouton-plein" type="submit">Calculer</button>
+          </form>
+        </div>
+        </div>
+        <div id="resultat-mission" aria-live="polite"></div>
+      </div>
+    </section>
+
+     <section class="fond-grille section" aria-labelledby="titre-video">
+      <div class="zone-carres" aria-hidden="true">
+        <span class="carre carre-bleu pos-b t-m flotte-b d1"></span>
+        <span class="carre carre-vert pos-g t-haut flotte-a d2"></span>
+        <span class="carre carre-vert pos-c t-s flotte-c d3"></span>
+        <span class="carre carre-contour pos-j t-m flotte-b d4"></span>
+        <span class="carre carre-bleu pos-k t-haut flotte-a d5"></span>
+      </div>
+      <div class="conteneur">
+        <div class="titre-bloc apparition" id="apparition-15">
+          <h2 class="titre-section titre-centre" id="titre-video">La mission en vidéo</h2>
+        </div>
+        <div class="zone-video apparition apparition-zoom" id="apparition-16">
+          <span class="video-bouton" aria-hidden="true"></span>
+          <p class="video-legende"><strong>Capsule vidéo : une mission de cartographie</strong><br>À réaliser par vos soins — plan de vol, décollage, points GPS</p>
+        </div>
+        <!--video -->
+        <p class="bandeau-ressource apparition" id="apparition-17">Pour aller plus loin : 
+          <a class="lien" href="https://opendronemap.org/" rel="noopener">OpenDroneMap</a>, logiciel libre de traitement d’images de drone, et l’article 
+          <a class="lien" href="https://fr.wikipedia.org/wiki/Photogramm%C3%A9trie" rel="noopener">Photogrammétrie</a> de Wikipédia.
+        </p>
+      </div>
+    </section>
   </main>
 
-  <footer>
-    <p>CartoDrone · Brief 3 · Décembre 2026 · <!-- TODO : votre prénom et votre nom --></p>
+  <footer class="pied">
+    <p>CartoDrone · Brief 3 · Décembre 2026 · KOUASSI KONAN ANGLOVIA</p>
   </footer>
 </body>
 </html>
