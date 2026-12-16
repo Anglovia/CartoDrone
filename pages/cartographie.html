@@ -30,7 +30,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="contenu">
 
     <!-- TODO :
       Expliquez comment la parcelle a été cartographiée avec un drone et un GPS :
@@ -50,6 +50,49 @@
       <div class="hero-contenu">
         <h1 class="hero-titre hero-titre-majuscule">Cartographie de la parcelle par drone</h1>
         <p class="hero-texte">Transformer des centaines de photos aériennes en une carte exacte de la parcelle.</p>
+      </div>
+    </section>
+
+    <section class="fond-grille section" aria-labelledby="titre-principe">
+      <div class="zone-carres" aria-hidden="true">
+        <span class="carre carre-vert pos-a t-l flotte-a d1"></span>
+        <span class="carre carre-bleu pos-b t-haut flotte-b d2"></span>
+        <span class="carre carre-vert pos-i t-haut flotte-c d3"></span>
+        <span class="carre carre-bleu pos-j t-m flotte-a d4"></span>
+        <span class="carre carre-contour pos-d t-s flotte-b d5"></span>
+        <span class="carre carre-vert pos-k t-m flotte-c d1"></span>
+      </div>
+      <div class="conteneur">
+        <div class="titre-bloc apparition" id="apparition-6">
+          <h2 class="titre-section titre-centre" id="titre-principe">Le principe</h2>
+        </div>
+        <p class="texte texte-centre apparition" id="apparition-7">Le drone survole la parcelle selon un plan de vol en lignes parallèles et prend des photos qui se recouvrent largement. Un logiciel de photogrammétrie retrouve les points communs entre les images pour les assembler en une <strong>orthomosaïque</strong> (une carte sans déformation, à l’échelle) et en un <strong>modèle numérique de surface</strong> (les altitudes). Le GPS fixe la carte au sol avec précision grâce à des points de contrôle.</p>
+        <p class="texte texte-centre apparition" id="apparition-8">Pour l’agronomie, la carte donne la <strong>surface exacte</strong> de la parcelle (indispensable pour calculer des doses par hectare), le relief et le sens de l’écoulement de l’eau, et aide à choisir où creuser la fosse et prélever les échantillons.</p>
+        <div class="titre-bloc apparition" id="apparition-9">
+          <h2 class="titre-section titre-centre" id="titre-etapes">Les étapes d’une mission</h2>
+        </div>
+        <ol class="etapes">
+          <li class="etape apparition apparition-gauche" id="apparition-1">
+            <span class="etape-numero" aria-hidden="true">1</span>
+            <strong class="etape-titre">Planifier</strong>Délimiter la zone, choisir l’altitude de vol, régler le recouvrement et vérifier la météo : vent faible, lumière régulière. Se renseigner sur la réglementation locale des drones avant de voler.
+          </li>
+          <li class="etape etape-decalee apparition apparition-droite" id="apparition-2">
+            <span class="etape-numero" aria-hidden="true">2</span>
+            <strong class="etape-titre">Poser des points de contrôle</strong>Placer au sol des cibles visibles (aux angles et au centre de la parcelle) et relever leurs coordonnées au GPS. Elles servent à caler la carte.
+          </li>
+          <li class="etape apparition apparition-gauche" id="apparition-3">
+            <span class="etape-numero" aria-hidden="true">3</span>
+            <strong class="etape-titre">Voler</strong>Le drone suit le plan de vol automatiquement. Un recouvrement d’environ 75 à 80 % entre photos successives et 65 à 70 % entre lignes voisines est une valeur courante.
+          </li>
+          <li class="etape etape-decalee apparition apparition-droite" id="apparition-4">
+            <span class="etape-numero" aria-hidden="true">4</span>
+            <strong class="etape-titre">Traiter les images</strong>Assembler les photos avec un logiciel de photogrammétrie (par exemple OpenDroneMap, libre) : nuage de points, orthomosaïque, modèle d’altitude.
+          </li>
+          <li class="etape apparition apparition-gauche" id="apparition-5">
+            <span class="etape-numero" aria-hidden="true">5</span>
+            <strong class="etape-titre">Exploiter la carte</strong>Dessiner le contour de la parcelle dans un logiciel de SIG, mesurer sa surface, repérer les zones homogènes et positionner la fosse et les prélèvements.
+          </li>
+          </ol>
       </div>
     </section>
   </main>

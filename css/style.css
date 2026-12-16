@@ -689,6 +689,62 @@ body {
   color: var(--marine);
   font-size: 0.95rem;
 } 
+
+.texte {
+  max-width: 820px;
+}
+.texte-centre {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+.texte + .texte {
+  margin-top: 14px;
+}
+
+.etapes {
+  list-style: none;
+  display: grid;
+  gap: 22px;
+  margin-top: 36px;
+}
+.etape {
+  position: relative;
+  background: #fff;
+  color: var(--texte-sombre);
+  padding: 20px 22px 20px 76px;
+  box-shadow: var(--ombre-carte);
+  transition: transform 0.35s ease;
+}
+.etape:hover {
+  transform: translateY(-8px) rotate(0.8deg);
+}
+.etape-numero {
+  position: absolute;
+  left: 18px;
+  top: 18px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--bleu);
+  color: #fff;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: pulsation-bleue 2.4s ease-in-out infinite;
+}
+
+@keyframes pulsation-bleue {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(41, 104, 235, 0.5); }
+  50%      { box-shadow: 0 0 0 10px rgba(41, 104, 235, 0); }
+}
+.etape-titre {
+  display: block;
+  font-size: 1.05rem;
+  color: var(--marine);
+  margin-bottom: 4px;
+}
 /* ===== FORMULAIRES ===== */
 
 
