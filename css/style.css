@@ -334,25 +334,79 @@ body {
   background: transparent;
   border: 3px solid #fff;
 }
-.t-s { width: 22px; height: 22px; }
-.t-m { width: 44px; height: 44px; }
-.t-l { width: 72px; height: 72px; }
-.t-haut { width: 36px; height: 92px; }
-.t-large { width: 90px; height: 38px; }
-.t-geant { width: 120px; height: 120px; }
+.t-s { 
+  width: 22px; 
+  height: 22px; 
+}
+.t-m { 
+  width: 44px; 
+  height: 44px; 
+}
+.t-l { 
+  width: 72px; 
+  height: 72px; 
+}
+.t-haut { 
+  width: 36px; 
+  height: 92px; 
+}
+.t-large { 
+  width: 90px; 
+  height: 38px; 
+}
+.t-geant { 
+  width: 120px; 
+  height: 120px; 
+}
 
-.pos-a { left: 3%; top: 6%; }
-.pos-b { left: 12%; top: 38%; }
-.pos-c { left: 5%; top: 72%; }
-.pos-d { left: 24%; top: 88%; }
-.pos-e { left: 40%; top: 4%; }
-.pos-f { left: 52%; top: 80%; }
-.pos-g { left: 66%; top: 12%; }
-.pos-h { left: 78%; top: 60%; }
-.pos-i { left: 88%; top: 8%; }
-.pos-j { left: 92%; top: 42%; }
-.pos-k { left: 85%; top: 85%; }
-.pos-l { left: 30%; top: 55%; }
+.pos-a { 
+  left: 3%; 
+  top: 6%; 
+}
+.pos-b { 
+  left: 12%; 
+  top: 38%; 
+}
+.pos-c { 
+  left: 5%; 
+  top: 72%; 
+}
+.pos-d { 
+  left: 24%; 
+  top: 88%; 
+}
+.pos-e { 
+  left: 40%; 
+  top: 4%; 
+}
+.pos-f { 
+  left: 52%; 
+  top: 80%; 
+}
+.pos-g { 
+  left: 66%; 
+  top: 12%; 
+}
+.pos-h { 
+  left: 78%; 
+  top: 60%; 
+}
+.pos-i { 
+  left: 88%; 
+  top: 8%; 
+}
+.pos-j { 
+  left: 92%; 
+  top: 42%; 
+}
+.pos-k { 
+  left: 85%; 
+  top: 85%; 
+}
+.pos-l { 
+  left: 30%; 
+  top: 55%; 
+}
 
 
 /* fond quadrille et carres flottent */
@@ -549,6 +603,70 @@ body {
   to   { background-position: -100% 0; }
 }
 
+.cartes-contenu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 40px;
+}
+.carte-contenu {
+  width: 100%;
+  max-width: 300px;
+  padding: 14px 24px 28px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(4px);
+  transition: transform 0.35s ease, background-color 0.35s ease;
+}
+.carte-contenu:hover {
+  transform: translateY(-10px);
+  background: rgba(255, 255, 255, 0.16);
+}
+.carte-contenu-titre {
+  text-align: center;
+  font-size: 1.15rem;
+  text-transform: uppercase;
+  margin: 18px 0;
+}
+.liste-coches {
+  list-style: none;
+}
+.coche-ligne {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0;
+}
+.coche {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+
+.titre-section {
+  position: relative;
+  font-size: clamp(1.7rem, 5vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+.titre-centre {
+  text-align: center;
+}
+.titre-section::after {
+  content: "";
+  display: block;
+  width: 70px;
+  height: 5px;
+  margin-top: 12px;
+  background: var(--vert-vif);
+  transition: width 0.8s ease 0.3s;
+}
+.titre-centre::after {
+  margin-left: auto;
+  margin-right: auto;
+}
 /* ===== FORMULAIRES ===== */
 
 
