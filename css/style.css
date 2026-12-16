@@ -667,6 +667,28 @@ body {
   margin-left: auto;
   margin-right: auto;
 }
+
+.appel {
+  text-align: center;
+}
+.appel-texte {
+  margin: 0 auto 22px;
+  max-width: 560px;
+}
+
+.bouton-blanc {
+  background: #fff;
+  border-color: #fff;
+  color: var(--marine);
+}
+
+.pied {
+  text-align: center;
+  padding: 22px 20px;
+  background: var(--blanc);
+  color: var(--marine);
+  font-size: 0.95rem;
+} 
 /* ===== FORMULAIRES ===== */
 
 
