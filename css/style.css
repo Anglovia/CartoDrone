@@ -934,6 +934,66 @@ body {
 .lien-sombre:hover {
   color: var(--marine);
 }
+
+.duo-image {
+  width: 100%;
+  height: 100%;
+  max-height: 320px;
+  object-fit: cover;
+  border: 4px solid #fff;
+  box-shadow: var(--ombre-carte);
+  transition: transform 0.5s ease;
+}
+.duo-image:hover {
+  transform: scale(1.03) rotate(-1deg);
+}
+
+.zone-defilante {
+  overflow-x: auto;
+  margin-top: 22px;
+  background: #fff;
+  color: var(--texte-sombre);
+  box-shadow: var(--ombre-carte);
+}
+.tableau {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.tableau-legende {
+  text-align: left;
+  font-weight: 800;
+  padding: 14px 16px;
+  color: var(--marine);
+}
+.tableau-entete {
+  padding: 11px 14px;
+  text-align: left;
+  background: var(--bleu);
+  color: #fff;
+  white-space: nowrap;
+}
+.tableau-ligne {
+  transition: background-color 0.25s ease;
+}
+.tableau-ligne:hover {
+  background: #e8effd;
+}
+.tableau-cellule {
+  padding: 11px 14px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid #dfe3ee;
+}
+.tableau-titre-ligne {
+  padding: 11px 14px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid #dfe3ee;
+  color: var(--marine);
+  font-weight: 800;
+}
+
 /* ===== FORMULAIRES ===== */
 .groupe-champs {
   display: grid;
