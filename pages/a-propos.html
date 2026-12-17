@@ -30,8 +30,7 @@
     </div>
   </header>
 
-  <main>
-    <h1>À propos</h1>
+  <main id="contenu">
 
     <!-- TODO :
       Présentez-vous, le contexte du projet (formation, cours de pédologie),
@@ -53,10 +52,72 @@
         <p class="hero-texte">Apprenti développeur web et agronome. CartoDrone est mon projet du Brief 3.</p>
       </div>
     </section>
+
+    <section class="fond-grille section" aria-labelledby="titre-partenaires">
+      <div class="zone-carres" aria-hidden="true">
+        <span class="carre carre-vert pos-a t-m flotte-a d1"></span>
+        <span class="carre carre-bleu pos-b t-haut flotte-b d2"></span>
+        <span class="carre carre-vert pos-i t-haut flotte-c d3"></span>
+        <span class="carre carre-bleu pos-k t-m flotte-a d4"></span>
+        <span class="carre carre-contour pos-d t-s flotte-b d5"></span>
+        <span class="carre carre-vert pos-h t-s flotte-c d2"></span>
+      </div>
+      <div class="conteneur">
+        <div class="titre-bloc apparition" id="apparition-1">
+          <h2 class="titre-section titre-centre" id="titre-partenaires">Partenaires</h2>
+        </div>
+        <div class="partenaires">
+          <span class="partenaire apparition" id="apparition-2">
+            <img class="image " src="../images/images (1).png" alt="Portrait de l’auteur du projet">
+          </span>
+          <span class="partenaire apparition delai-1" id="apparition-3">
+            <img class="image " src="../images/téléchargement.png" alt="Portrait de l’auteur du projet">
+          </span>
+          <span class="partenaire apparition delai-2" id="apparition-4">
+            <img class="image " src="../images/téléchargement1.jpeg" alt="Portrait de l’auteur du projet">
+          </span>
+          <span class="partenaire apparition delai-3" id="apparition-5">
+            <img class="image " src="../images/images2.jpeg" alt="Portrait de l’auteur du projet">
+          </span>
+          <span class="partenaire apparition delai-4" id="apparition-6">
+            <img class="image " src="../images/images.png" alt="Portrait de l’auteur du projet">
+          </span>
+        </div>
+
+        <div class="duo">
+          <div>
+            <div class="titre-bloc apparition" id="apparition-8">
+              <h2 class="titre-section" id="titre-contexte">Le contexte</h2>
+            </div>
+            <p class="texte apparition" id="apparition-9">
+              Le projet est réalisé en travail individuel du 8 au 18 décembre 2026. Il réunit trois matières : le développement web (maquetter et réaliser des interfaces), l’agronomie (relations sol-plante, fertilisation) et les SIG et le drone (collecter des données géographiques). Les calculs de surfaces et de dosages relèvent des mathématiques appliquées.
+            </p>
+            <p class="texte apparition" id="apparition-10">
+              Les futurs élèves du cours de pédologie y apprennent comment cartographier une parcelle, réaliser une fosse et exploiter ses informations ; les agriculteurs y trouvent un outil qui indique si une culture peut réussir et quels éléments ajouter.
+            </p>
+          </div>
+          <img class="image duo-image apparition apparition-droite" id="apparition-11" src="../images/" alt="Coupe d’un sol montrant ses horizons">
+        </div>
+
+        <div class="duo">
+          <img class="image duo-image apparition apparition-gauche" id="apparition-12" src="../images/" alt="Drone en vol au-dessus de la parcelle">
+          <div>
+            <div class="titre-bloc apparition" id="apparition-13">
+              <h2 class="titre-section" id="titre-parcelle">Parcelle et données</h2>
+            </div>
+            <p class="texte apparition" id="apparition-14">
+              Parcelle étudiée : <span class="a-completer">nom et lieu de la parcelle</span>. Les analyses de sol et les mesures du drone de cette parcelle alimentent l’outil de recommandation.
+            </p>
+          </div>
+        </div>
+
+        
+      </div>
+    </section>
   </main>
 
-  <footer>
-    <p>CartoDrone · Brief 3 · Décembre 2026 · <!-- TODO : votre prénom et votre nom --></p>
+  <footer class="pied">
+    <p>CartoDrone · Brief 3 · Décembre 2026 · KOUASSI KONAN ANGLOVIA</p>
   </footer>
 </body>
 </html>
