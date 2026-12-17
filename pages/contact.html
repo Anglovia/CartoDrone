@@ -30,9 +30,16 @@
     </div>
   </header>
 
-  <main>
+  <main id="contenu">
+
+    <!-- TODO :
+      Formulaire de contact amélioré : en plus du nom, de l'e-mail et du message,
+      ajoutez des champs utiles aux visiteurs (profil, objet de la demande,
+      culture concernée…). Chaque champ a son <label>. La validation et les
+      messages sont gérés en JavaScript (section FORMULAIRE DE CONTACT de js/script.js).
+    -->
     <section class="hero hero-page" id="hero">
-      <img class="image hero-photo" src="../images/hero-drone.svg" alt="Drone de cartographie en vol dans un ciel bleu" width="1600" height="900">
+      <img class="image hero-photo" src="../images/" alt="Drone de cartographie en vol dans un ciel bleu" width="1600" height="900">
       <div class="hero-lueur" aria-hidden="true"></div>
       <div class="zone-carres" aria-hidden="true"><span class="carre carre-vert pos-g t-m flotte-a d1"></span><span class="carre carre-bleu pos-i t-haut flotte-b d3"></span><span class="carre carre-contour pos-e t-s flotte-c d2"></span><span class="carre carre-vert pos-k t-s flotte-b d4"></span></div>
       <div class="hero-contenu">
@@ -41,16 +48,100 @@
       </div>
     </section>
 
-    <!-- TODO :
-      Formulaire de contact amélioré : en plus du nom, de l'e-mail et du message,
-      ajoutez des champs utiles aux visiteurs (profil, objet de la demande,
-      culture concernée…). Chaque champ a son <label>. La validation et les
-      messages sont gérés en JavaScript (section FORMULAIRE DE CONTACT de js/script.js).
-    -->
+
+    <section class="fond-grille page-formulaire" aria-labelledby="titre-formulaire">
+      <span class="deco-rect deco-rect-gauche" aria-hidden="true"></span>
+      <span class="deco-rect deco-rect-droite" aria-hidden="true"></span>
+      <span class="deco-rect deco-rect-blanc" aria-hidden="true"></span>
+      <div class="zone-carres" aria-hidden="true">
+        <span class="carre carre-bleu pos-a t-m flotte-b d1"></span>
+        <span class="carre carre-vert pos-d t-s flotte-a d2"></span>
+        <span class="carre carre-bleu pos-k t-l flotte-c d3"></span>
+        <span class="carre carre-contour pos-e t-m flotte-a d4"></span>
+      </div>
+      <div class="conteneur">
+        <div class="bloc-reveal apparition apparition-zoom" id="apparition-1">
+          <form class="panneau-grand" id="formulaire-contact" novalidate>
+          <h2 class="visuellement-cache" id="titre-formulaire">Formulaire de contact</h2>
+          <div class="groupe-champs groupe-champs-2">
+            <div class="champ" id="bloc-contact-prenom">
+              <label class="champ-etiquette" for="contact-prenom">Prénom</label>
+              <input class="champ-saisie" id="contact-prenom" name="contact-prenom" type="text" autocomplete="given-name">
+            </div>
+            <div class="champ" id="bloc-contact-nom">
+              <label class="champ-etiquette" for="contact-nom">Nom</label>
+              <input class="champ-saisie" id="contact-nom" name="contact-nom" type="text" autocomplete="family-name">
+            </div>
+          </div>
+          <div class="champ" id="bloc-contact-email">
+            <label class="champ-etiquette" for="contact-email">Adresse e-mail</label>
+            <input class="champ-saisie" id="contact-email" name="contact-email" type="email" autocomplete="email">
+          </div>
+          <div class="groupe-champs groupe-champs-2">
+            <div class="champ" id="bloc-contact-profil">
+              <label class="champ-etiquette" for="contact-profil">Votre profil</label>
+              <select class="champ-saisie champ-liste" id="contact-profil" name="contact-profil">
+                <option class="option-liste" value="">— Choisir —</option>
+                <option class="option-liste" value="eleve">Élève ou étudiant(e)</option>
+                <option class="option-liste" value="agriculteur">Agriculteur ou agricultrice</option>
+                <option class="option-liste" value="enseignant">Enseignant(e) ou formateur</option>
+                <option class="option-liste" value="autre">Autre</option>
+              </select>
+            </div>
+            <div class="champ" id="bloc-contact-objet">
+              <label class="champ-etiquette" for="contact-objet">Objet de la demande</label>
+              <select class="champ-saisie champ-liste" id="contact-objet" name="contact-objet">
+                <option class="option-liste" value="">— Choisir —</option>
+                <option class="option-liste" value="conseil-culture">Conseil sur une culture</option>
+                <option class="option-liste" value="methode">Question sur la méthode</option>
+                <option class="option-liste" value="donnees">Question sur les données du sol</option>
+                <option class="option-liste" value="autre-demande">Autre demande</option>
+              </select>
+            </div>
+          </div>
+          <div class="champ" id="bloc-contact-culture">
+            <label class="champ-etiquette" for="contact-culture">
+              Culture concernée <span class="champ-aide">(facultatif)</span>
+            </label>
+            <select class="champ-saisie champ-liste" id="contact-culture" name="contact-culture">
+              <option class="option-liste" value="">— Aucune —</option>
+              <option class="option-liste" value="mais">Maïs</option>
+              <option class="option-liste" value="manioc">Manioc</option>
+              <option class="option-liste" value="igname">Igname</option>
+              <option class="option-liste" value="arachide">Arachide</option>
+              <option class="option-liste" value="riz-pluvial">Riz pluvial</option>
+              <option class="option-liste" value="tomate">Tomate</option>
+            </select>
+          </div>
+          <div class="champ" id="bloc-contact-surface" hidden>
+            <label class="champ-etiquette" for="contact-surface">
+              Surface de votre parcelle (ha) <span class="champ-aide">(facultatif)</span>
+            </label>
+            <input class="champ-saisie" id="contact-surface" name="contact-surface" type="text" inputmode="decimal">
+          </div>
+          <div class="champ" id="bloc-contact-message">
+            <label class="champ-etiquette" for="contact-message">Message</label>
+            <textarea class="champ-saisie champ-zone" id="contact-message" name="contact-message" maxlength="600">
+            </textarea>
+            <p class="compteur" id="contact-compteur">0 / 600 caractères</p>
+          </div>
+          <div class="champ champ-case" id="bloc-contact-consentement">
+            <input class="case" id="contact-consentement" name="contact-consentement" type="checkbox">
+            <label class="champ-case-etiquette" for="contact-consentement">
+              J’accepte que mon message soit traité pour répondre à ma demande.
+            </label>
+          </div>
+          <div id="alerte-contact" aria-live="assertive"></div>
+          <button class="bouton bouton-plein bouton-vert" type="submit">Envoyer</button>
+        </form>
+      </div>
+      <div class="panneau-grand" id="contact-confirmation" tabindex="-1" hidden></div>
+      </div>
+    </section>
   </main>
 
-  <footer>
-    <p>CartoDrone · Brief 3 · Décembre 2026 · <!-- TODO : votre prénom et votre nom --></p>
+  <footer class="pied">
+    <p>CartoDrone · Brief 3 · Décembre 2026 · KOUASSI KONAN ANGLOVIA</p>
   </footer>
 </body>
 </html>
