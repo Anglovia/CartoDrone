@@ -31,8 +31,8 @@
     </div>
   </header>
 
-  <main>
-    <h1>Outil de recommandation de cultures</h1>
+  <main id="contenu">
+    
 
     <!-- TODO :
       L'utilisateur choisit une culture. La page lui indique :
@@ -41,6 +41,21 @@
       Les données sont dans js/donnees.js (chargé avant script.js, voir le <head>),
       la logique dans js/script.js, section OUTIL DE RECOMMANDATION.
     -->
+
+    <section class="hero hero-page" id="hero">
+      <img class="image hero-photo" src="../images/" alt="Drone de cartographie en vol dans un ciel bleu">
+      <div class="hero-lueur" aria-hidden="true"></div>
+      <div class="zone-carres" aria-hidden="true">
+        <span class="carre carre-vert pos-g t-m flotte-a d1"></span>
+        <span class="carre carre-bleu pos-i t-haut flotte-b d3"></span>
+        <span class="carre carre-contour pos-e t-s flotte-c d2"></span>
+        <span class="carre carre-vert pos-k t-s flotte-b d4"></span>
+      </div>
+      <div class="hero-contenu">
+        <h1 class="hero-titre hero-titre-majuscule">Outil de recommandation</h1>
+        <p class="hero-texte">Choisissez une culture : l’outil compare ses besoins au sol et calcule ce qu’il faut ajouter.</p>
+      </div>
+    </section>
   </main>
 
   <footer>
