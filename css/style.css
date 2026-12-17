@@ -1189,3 +1189,65 @@ body {
 
 
 /* ===== RESPONSIVE ===== */
+
+@media (max-width: 599px) {
+  .carre {
+    scale: 0.6;
+  }
+  .deco-rect-gauche,
+  .deco-rect-droite {
+    width: 6%;
+  }
+}
+
+@media (min-width: 600px) {
+  .groupe-champs-2 {
+    grid-template-columns: 1fr 1fr;
+  }
+  .panneau-grand {
+    padding: 44px 44px 50px;
+  }
+  .panneau-bleu {
+    padding: 34px 34px 38px;
+  }
+}
+
+@media (min-width: 760px) {
+  .groupe-champs-3 {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  .etapes {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .etape-decalee {
+    margin-top: 40px;
+  }
+  .profil {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+  .calcul {
+    grid-template-columns: 1fr 1.25fr;
+  }
+  .duo {
+    grid-template-columns: 1.1fr 1fr;
+  }
+  .carte-decalee-bas {
+    margin-top: 70px;
+  }
+  .carte-decalee-haut {
+    margin-top: 0;
+  }
+  .carte-decalee-milieu {
+    margin-top: 30px;
+  }
+}
+
+@media (min-width: 960px) {
+  .etapes-autour {
+    grid-template-columns: 1fr 1.1fr 1fr;
+    align-items: stretch;
+  }
+}
+
