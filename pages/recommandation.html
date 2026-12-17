@@ -11,19 +11,24 @@
   <script src="../js/script.js" defer></script>
 </head>
 <body>
-  <header>
-    <a href="../index.html">CartoDrone</a>
-    <nav aria-label="Menu principal">
-      <ul>
-        <li><a href="../index.html">Accueil</a></li>
-        <li><a href="cartographie.html">Cartographie</a></li>
-        <li><a href="fosse.html">Fosse pédologique</a></li>
-        <li><a href="analyses.html">Analyses du sol</a></li>
-        <li><a href="recommandation.html" aria-current="page">Recommandation</a></li>
-        <li><a href="a-propos.html">À propos</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-    </nav>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+  <div class="barre-progression" id="barre-progression" aria-hidden="true"></div>
+  <header class="entete" id="entete">
+    <div class="entete-contenu">
+      <a class="logo" href="../index.html">CartoDrone</a>
+      <button class="bouton-menu" id="bouton-menu" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button>
+      <nav class="menu-principal" id="menu-principal" aria-label="Menu principal">
+        <ul class="liste-menu">
+          <li><a class="lien-menu" href="../index.html">Accueil</a></li>
+          <li><a class="lien-menu" href="cartographie.html">Cartographie</a></li>
+          <li><a class="lien-menu" href="fosse.html">Fosse pédologique</a></li>
+          <li><a class="lien-menu" href="analyses.html">Analyses du sol</a></li>
+          <li><a class="lien-menu lien-actif" href="recommandation.html" aria-current="page">Recommandation</a></li>
+          <li><a class="lien-menu" href="a-propos.html">À propos</a></li>
+          <li><a class="lien-menu" href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
   <main>
