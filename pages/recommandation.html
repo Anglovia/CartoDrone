@@ -56,6 +56,110 @@
         <p class="hero-texte">Choisissez une culture : l’outil compare ses besoins au sol et calcule ce qu’il faut ajouter.</p>
       </div>
     </section>
+
+    <section class="fond-grille page-formulaire" aria-labelledby="titre-outil">
+      <span class="deco-rect deco-rect-gauche" aria-hidden="true"></span>
+      <span class="deco-rect deco-rect-droite" aria-hidden="true"></span>
+      <span class="deco-rect deco-rect-blanc" aria-hidden="true"></span>
+      <div class="zone-carres" aria-hidden="true">
+        <span class="carre carre-bleu pos-a t-m flotte-b d1"></span>
+        <span class="carre carre-vert pos-d t-s flotte-a d2"></span>
+        <span class="carre carre-bleu pos-k t-l flotte-c d3"></span>
+        <span class="carre carre-contour pos-e t-m flotte-a d4"></span>
+      </div>
+      <div class="conteneur">
+        <div class="bloc-reveal apparition apparition-zoom" id="apparition-1">
+          <form class="panneau-grand" id="formulaire-reco" novalidate>
+          <h2 class="visuellement-cache" id="titre-outil">Choisir une culture et décrire le sol</h2>
+          <div class="champ" id="bloc-reco-culture">
+            <label class="champ-etiquette" for="reco-culture">Culture souhaitée</label>
+            <select class="champ-saisie champ-liste" id="reco-culture" name="reco-culture">
+              <option class="option-liste" value="">— Choisir une culture —</option>
+            </select>
+          </div>
+          <fieldset class="groupe-sol">
+            <legend class="groupe-sol-titre">Le sol de la parcelle</legend>
+            <div class="groupe-champs groupe-champs-3">
+              <div class="champ" id="bloc-sol-surface">
+                <label class="champ-etiquette" for="sol-surface">Surface (ha)</label>
+                <input class="champ-saisie" id="sol-surface" name="sol-surface" type="text" inputmode="decimal">
+              </div>
+              <div class="champ" id="bloc-sol-profondeur">
+                <label class="champ-etiquette" for="sol-profondeur">Profondeur analysée (cm)</label>
+                <input class="champ-saisie" id="sol-profondeur" name="sol-profondeur" type="text" inputmode="decimal">
+              </div>
+              <div class="champ" id="bloc-sol-densite">
+                <label class="champ-etiquette" for="sol-densite">Densité apparente (t/m³)</label>
+                <input class="champ-saisie" id="sol-densite" name="sol-densite" type="text" inputmode="decimal">
+              </div>
+              <div class="champ" id="bloc-sol-ph">
+                <label class="champ-etiquette" for="sol-ph">pH eau</label>
+                <input class="champ-saisie" id="sol-ph" name="sol-ph" type="text" inputmode="decimal">
+              </div>
+              <div class="champ" id="bloc-sol-mo">
+                <label class="champ-etiquette" for="sol-mo">Matière organique (%)</label>
+                <input class="champ-saisie" id="sol-mo" name="sol-mo" type="text" inputmode="decimal">
+              </div>
+              <div class="champ" id="bloc-sol-texture">
+                <label class="champ-etiquette" for="sol-texture">Texture</label>
+                <select class="champ-saisie champ-liste" id="sol-texture" name="sol-texture">
+                  <option class="option-liste" value="">— Choisir —</option>
+                  <option class="option-liste" value="sableuse">Sableuse</option>
+                  <option class="option-liste" value="sablo-limoneuse">Sablo-limoneuse</option>
+                  <option class="option-liste" value="limoneuse">Limoneuse</option>
+                  <option class="option-liste" value="limono-argileuse">Limono-argileuse</option>
+                  <option class="option-liste" value="argileuse">Argileuse</option>
+                </select>
+              </div>
+              <div class="champ" id="bloc-sol-azote">
+                <label class="champ-etiquette" for="sol-azote">Azote (kg N/ha)</label>
+                <input class="champ-saisie" id="sol-azote" name="sol-azote" type="text" inputmode="decimal">
+              </div>
+              <div class="champ" id="bloc-sol-phosphore">
+                <label class="champ-etiquette" for="sol-phosphore">Phosphore (kg P₂O₅/ha)</label>
+                <input class="champ-saisie" id="sol-phosphore" name="sol-phosphore" type="text" inputmode="decimal">
+              </div>
+              <div class="champ" id="bloc-sol-potassium">
+                <label class="champ-etiquette" for="sol-potassium">Potassium (kg K₂O/ha)</label>
+                <input class="champ-saisie" id="sol-potassium" name="sol-potassium" type="text" inputmode="decimal">
+              </div>
+            </div>
+          </fieldset>
+          <div id="alerte-reco" aria-live="assertive"></div>
+          <button class="bouton bouton-plein bouton-vert" type="submit">Analyser la culture</button>
+        </form>
+      </div>
+
+        <div class="resultat zone-focus" id="resultat-reco" tabindex="-1" aria-live="polite"></div>
+
+        <details class="methode apparition" id="apparition-2">
+          <summary class="methode-titre">Comment le calcul est fait</summary>
+          <p class="methode-texte">
+            L’outil compare la culture au sol sur trois critères, puis calcule les apports.
+          </p>
+          <ul class="methode-liste">
+            <li>
+              <strong>pH</strong> : dans la plage de la culture, c’est bon. À moins d’une unité de la plage, une correction est possible (« sous conditions »). Au-delà, la culture est déconseillée.
+            </li>
+            <li>
+              <strong>Texture</strong> : elle doit figurer parmi les textures favorables de la culture, car on ne peut pas la changer.
+            </li>
+            <li>
+              <strong>Matière organique</strong> : en dessous du minimum, il faut compenser (« sous conditions »).
+            </li>
+            <li>
+              <strong>Apport = besoin de la culture − quantité présente</strong> dans le sol, sans jamais descendre sous zéro, en kg/ha, puis multiplié par la surface de la parcelle.
+            </li>
+            <li>
+              <strong>Matière organique à ajouter</strong> = pourcentage manquant × masse de terre de l’hectare (10 000 m² × profondeur × densité).
+            </li>
+          </ul>
+          <p class="methode-texte">
+            C’est une méthode simplifiée à visée pédagogique : elle suppose que les quantités du sol sont entièrement utilisables par la plante et ne tient pas compte des pertes ni de l’apport d’eau. Elle ne remplace pas le conseil d’un agronome.
+          </p>
+        </details>
+      </div>
+    </section>
   </main>
 
   <footer>
