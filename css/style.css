@@ -1068,6 +1068,19 @@ body {
 .methode-liste {
   margin: 10px 0 0 1.3rem;
 }
+.hero-portrait {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(46%, 520px);
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 40%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 40%);
+  animation: zoom-lent 14s ease-in-out infinite alternate;
+}
+
 
 /* ===== FORMULAIRES ===== */
 .groupe-champs {
