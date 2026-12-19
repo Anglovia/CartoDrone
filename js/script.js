@@ -18,8 +18,34 @@
 // les constantes analyseSol et besoinsCultures y sont donc utilisables.
 // =========================================================
 
+
 // ===== MENU =====
 
+const entete = document.getElementById('entete');
+const boutonMenu = document.getElementById('bouton-menu');
+const menuPrincipal = document.getElementById('menu-principal');
+
+if (boutonMenu && menuPrincipal) {
+  const fermerMenu = () => {
+    menuPrincipal.classList.remove('ouvert');
+    boutonMenu.setAttribute('aria-expanded', 'false');
+    boutonMenu.textContent = 'Menu';
+  };
+
+  boutonMenu.addEventListener('click', () => {
+    const ouvert = menuPrincipal.classList.toggle('ouvert');
+    boutonMenu.setAttribute('aria-expanded', String(ouvert));
+    boutonMenu.textContent = ouvert ? 'Fermer' : 'Menu';
+  });
+
+  // Échap referme le menu et rend le focus au bouton (accès clavier)
+  document.addEventListener('keydown', (evenement) => {
+    if (evenement.key === 'Escape' && menuPrincipal.classList.contains('ouvert')) {
+      fermerMenu();
+      boutonMenu.focus();
+    }
+  });
+}
 
 // ===== OUTIL DE RECOMMANDATION (pages/recommandation.html) =====
 
