@@ -198,15 +198,13 @@ body {
   position: absolute;
   top: 0;
   right: 0;
-  width: 100%;
+  width: min(46%, 1000px);
   height: 100%;
   object-fit: cover;
-  object-position: 70% center;
-  opacity: 0.55;
-  translate: calc(var(--souris-x, 0) * -14px) calc(var(--souris-y, 0) * -10px);
-  animation: zoom-lent 16s ease-in-out infinite alternate;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 55%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 55%);
+  object-position: center top;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 40%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 40%);
+  animation: zoom-lent 14s ease-in-out infinite alternate;
 }
 .hero-lueur {
   position: absolute;
@@ -431,6 +429,12 @@ body {
     linear-gradient(90deg, var(--ligne-grille) 1px, transparent 1px);
   background-size: 44px 44px;
   animation: grille-defile 24s linear infinite;
+}
+
+
+@keyframes grille-defile {
+  from { background-position: 0 0, 0 0; }
+  to   { background-position: 44px 44px, 44px 44px; }
 }
 
 .flotte-a { 
@@ -814,6 +818,13 @@ body {
   background: linear-gradient(180deg, rgba(28, 33, 82, 0.8), rgba(28, 33, 82, 0.35) 50%, rgba(28, 33, 82, 0.8));
 }
 
+.conteneur-video{
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
 .zone-video {
   position: relative;
   display: flex;
@@ -838,15 +849,15 @@ body {
   animation: brillance 4s linear infinite;
 }
 
-.video-bouton {
+/*.video-bouton {
   width: 74px;
   height: 74px;
   border-radius: 50%;
   background: #fff;
   position: relative;
   animation: pulsation-blanche 2s ease-out infinite;
-}
-.video-bouton::after {
+}*/
+/*.video-bouton::after {
   content: "";
   position: absolute;
   left: 30px;
@@ -860,7 +871,7 @@ body {
   z-index: 1;
   text-align: center;
   padding: 0 14px;
-}
+}*/
 
 .bandeau-ressource {
   margin: 36px auto 0;
@@ -1159,6 +1170,18 @@ body {
   display: block;
 }
 
+.barre-progression {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  z-index: 3000;
+  background: var(--vert-vif);
+  transform-origin: left;
+  transform: scaleX(var(--avancement, 0));
+}
+
 /* ===== FORMULAIRES ===== */
 .groupe-champs {
   display: grid;
@@ -1181,7 +1204,7 @@ body {
   padding: 11px 10px;
   font: inherit;
   color: #fff;
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.0);
   border: none;
   border-bottom: 2px solid rgba(255, 255, 255, 0.7);
   border-radius: 3px 3px 0 0;
@@ -1211,7 +1234,44 @@ body {
   font-weight: 800;
 }
 
+.racine {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--hauteur-entete) + 10px);
+}
 
+@media (prefers-reduced-motion: reduce) {
+  .racine {
+    scroll-behavior: auto;
+  }
+  *, ::before, ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .apparition {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+.page-formulaire {
+  padding: 60px 0 90px;
+}
+
+.message-erreur {
+  margin-top: 4px;
+  padding: 3px 8px;
+  background: #fff;
+  color: var(--rouge);
+  font-weight: 700;
+  font-size: 0.9rem;
+  animation: secoue 0.4s ease;
+}
+
+.champ-erreur .champ-saisie {
+  border-bottom-color: #ffb3b3;
+  background: rgba(192, 38, 45, 0.35);
+}
 
 /* ===== PIED DE PAGE ===== */
 .pied {

@@ -38,7 +38,7 @@ if (boutonMenu && menuPrincipal) {
     boutonMenu.textContent = ouvert ? 'Fermer' : 'Menu';
   });
 
-  // Échap referme le menu et rend le focus au bouton (accès clavier)
+  //  referme le menu et rend le focus au bouton 
   document.addEventListener('keydown', (evenement) => {
     if (evenement.key === 'Escape' && menuPrincipal.classList.contains('ouvert')) {
       fermerMenu();
@@ -46,8 +46,204 @@ if (boutonMenu && menuPrincipal) {
     }
   });
 }
+//changement du header(nav)
+const barreProgression = document.getElementById('barre-progression');
+
+function mettreAJourDefilement() {
+  if (entete) {
+    entete.classList.toggle('defile', window.scrollY > 30);
+  }
+  if (barreProgression) {
+    const hauteurUtile = document.documentElement.scrollHeight - window.innerHeight;
+    const avancement = hauteurUtile > 0 ? window.scrollY / hauteurUtile : 0;
+    // la barre est élargie par une variable CSS  le CSS décide de l'apparence
+    barreProgression.style.setProperty('--avancement', avancement.toFixed(3));
+  }
+}
+window.addEventListener('scroll', mettreAJourDefilement, { passive: true });
+mettreAJourDefilement();
+
+
+
 
 // ===== OUTIL DE RECOMMANDATION (pages/recommandation.html) =====
 
 
 // ===== FORMULAIRE DE CONTACT (pages/contact.html) =====
+
+// creation des element 
+function creerElement(balise, texte, classe) {
+  const element = document.createElement(balise);
+  if (texte !== undefined && texte !== null) {
+    element.textContent = texte;
+  }
+  if (classe) {
+    element.className = classe;
+  }
+  return element;
+}
+
+
+function lireNombre(champ) {
+  const texte = champ.value.trim().replace(',', '.');
+  return texte === '' ? NaN : Number(texte);
+}
+
+// affiche ou efface le message d'erreur d'un champ
+function signalerErreur(champ, message) {
+  const bloc = document.getElementById('bloc-' + champ.id);
+  const idMessage = champ.id + '-erreur';
+  let zoneMessage = document.getElementById(idMessage);
+  if (message) {
+    if (!zoneMessage) {
+      zoneMessage = creerElement('p', '', 'message-erreur');
+      zoneMessage.id = idMessage;
+      bloc.appendChild(zoneMessage);
+    }
+    zoneMessage.textContent = message;
+    bloc.classList.add('champ-erreur');
+    champ.setAttribute('aria-invalid', 'true');
+    champ.setAttribute('aria-describedby', idMessage);
+  } else {
+    if (zoneMessage) {
+      zoneMessage.remove();
+    }
+    bloc.classList.remove('champ-erreur');
+    champ.removeAttribute('aria-invalid');
+    champ.removeAttribute('aria-describedby');
+  }
+}
+
+// met le focus sur le premier champ invalide d'une liste d'ids.
+function focaliserPremiereErreur(ids) {
+  for (const id of ids) {
+    const champ = document.getElementById(id);
+    if (champ && champ.getAttribute('aria-invalid') === 'true') {
+      champ.focus();
+      return;
+    }
+  }
+}
+// parcourt les éléments jusqu'au premier id absent.
+function pourChaqueId(prefixe, action) {
+  let numero = 1;
+  let element = document.getElementById(`${prefixe} - ${numero}`);
+  while (element) {
+    action(element, numero);
+    numero += 1;
+    element = document.getElementById(`${prefixe} - ${numero}`);
+  }
+}
+//---------------------------------------------------
+const formulaireContact = document.getElementById('formulaire-contact');
+
+if (formulaireContact) {
+  const idsContact = {
+    prenom: 'contact-prenom',
+    nom: 'contact-nom',
+    email: 'contact-email',
+    profil: 'contact-profil',
+    objet: 'contact-objet',
+    message: 'contact-message',
+    consentement: 'contact-consentement'
+  };
+  const champsContact = {};
+  Object.keys(idsContact).forEach((cle) => {
+    champsContact[cle] = document.getElementById(idsContact[cle]);
+  });
+  const champSurface = document.getElementById('contact-surface');
+  const champCultureContact = document.getElementById('contact-culture');
+  const blocSurface = document.getElementById('bloc-contact-surface');
+  const compteur = document.getElementById('contact-compteur');
+  const confirmation = document.getElementById('contact-confirmation');
+  const longueurMinimale = 20;
+  const longueurMaximale = 600;
+
+  const motifEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  // une fonction qui renvoie un message d'erreur ou un champ vide si le champ est correct
+  const regles = {
+    prenom: (champ) => (champ.value.trim().length < 2 ? 'Indiquez votre prénom (2 lettres au moins).' : ''),
+    nom: (champ) => (champ.value.trim().length < 2 ? 'Indiquez votre nom (2 lettres au moins).' : ''),
+    email: (champ) => (motifEmail.test(champ.value.trim()) ? '' : 'Indiquez une adresse e-mail valide, par exemple nom@exemple.com'),
+    profil: (champ) => (champ.value === '' ? 'Choisissez votre profil.' : ''),
+    objet: (champ) => (champ.value === '' ? 'Choisissez l’objet de votre demande.' : ''),
+    message: (champ) => (champ.value.trim().length < longueurMinimale ? 'Votre message doit contenir au moins ' + longueurMinimale + ' caractères.' : ''),
+    consentement: (champ) => (champ.checked ? '' : 'Vous devez accepter que votre message soit traité.')
+  };
+
+  const valider = (cle) => {
+    const message = regles[cle](champsContact[cle]);
+    signalerErreur(champsContact[cle], message);
+    return message === '';
+  };
+
+  // validation a la sortie du champ puis en direct une fois l'erreur affichée
+  Object.keys(champsContact).forEach((cle) => {
+    champsContact[cle].addEventListener('blur', () => valider(cle));
+    champsContact[cle].addEventListener('input', () => {
+      if (champsContact[cle].getAttribute('aria-invalid') === 'true') {
+        valider(cle);
+      }
+    });
+  });
+
+  // compteur de caractères
+  champsContact.message.addEventListener('input', () => {
+    compteur.textContent = champsContact.message.value.length + ' / ' + longueurMaximale + ' caractères';
+  });
+
+  // la surface n'est utile que pour une demande de conseil le champ apparaît selon l'objet.
+  champsContact.objet.addEventListener('change', () => {
+    blocSurface.hidden = champsContact.objet.value !== 'conseil-culture';
+  });
+
+  formulaireContact.addEventListener('submit', (evenement) => {
+    evenement.preventDefault();
+    const alerte = document.getElementById('alerte-contact');
+    alerte.replaceChildren();
+
+    // on valide tout les champs
+    const resultats = Object.keys(champsContact).map((cle) => valider(cle));
+    let surfaceValide = true;
+    if (!blocSurface.hidden && champSurface.value.trim() !== '') {
+      const surface = lireNombre(champSurface);
+      surfaceValide = !Number.isNaN(surface) && surface > 0;
+      signalerErreur(champSurface, surfaceValide ? '' : 'Indiquez une surface positive, en hectares.');
+    } else {
+      signalerErreur(champSurface, '');
+    }
+
+    if (resultats.includes(false) || !surfaceValide) {
+      alerte.appendChild(creerElement('p', 'Le formulaire contient des erreurs : corrigez les champs signalés.', 'alerte-formulaire'));
+      focaliserPremiereErreur(Object.values(idsContact).concat(['contact-surface']));
+      return;
+    }
+
+    // on affiche un récapitulatif.
+    const recap = [
+      ['Nom', champsContact.prenom.value.trim() + ' ' + champsContact.nom.value.trim()],
+      ['E-mail', champsContact.email.value.trim()],
+      ['Profil', champsContact.profil.selectedOptions[0].textContent],
+      ['Objet', champsContact.objet.selectedOptions[0].textContent]
+    ];
+    if (champCultureContact.value !== '') {
+      recap.push(['Culture concernée', champCultureContact.selectedOptions[0].textContent]);
+    }
+    if (!blocSurface.hidden && champSurface.value.trim() !== '') {
+      recap.push(['Surface', champSurface.value.trim() + ' ha']);
+    }
+
+    confirmation.replaceChildren();
+    confirmation.appendChild(creerElement('h2', 'Merci ' + champsContact.prenom.value.trim() + ' !', 'titre-section'));
+    confirmation.appendChild(creerElement('p', 'Votre demande est prête.', 'texte'));
+    recap.forEach(([terme, valeur]) => {
+      const ligne = creerElement('p', terme + ' : ', 'texte');
+      ligne.appendChild(creerElement('strong', valeur));
+      confirmation.appendChild(ligne);
+    });
+    confirmation.hidden = false;
+    formulaireContact.hidden = true;
+    confirmation.focus();            
+  });
+}

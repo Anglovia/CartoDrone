@@ -39,7 +39,7 @@
       Le détail complet va dans docs/rapport-cartographie.md.
     -->
     <section class="hero hero-page" id="hero">
-      <img class="image hero-photo" src="../images/" alt="Drone de cartographie en vol dans un ciel bleu">
+      <img class="image hero-photo" src="../images/fosse.png" alt="Drone de cartographie en vol dans un ciel bleu">
       <div class="hero-lueur" aria-hidden="true"></div>
       <div class="zone-carres" aria-hidden="true">
         <span class="carre carre-vert pos-g t-m flotte-a d1"></span>
@@ -97,7 +97,7 @@
     </section>
 
     <section class="zone-photo" aria-labelledby="titre-mission">
-      <img class="image zone-photo-fond" src="../images/img2.jpg" alt="">
+      <img class="image zone-photo-fond" src="../images/fosse.png" alt="">
       <div class="zone-photo-voile" aria-hidden="true"></div>
       <div class="conteneur">
         <div class="titre-bloc apparition" id="apparition-10">
@@ -106,7 +106,7 @@
         <p class="texte texte-centre apparition" id="apparition-11">La <strong>résolution au sol (GSD)</strong> est la taille d’un pixel de la photo sur le terrain : plus le drone vole bas, plus elle est fine. Les valeurs proposées sont un exemple (capteur de 1 pouce) : remplacez-les par celles de votre drone.</p>
         <span class="formule apparition" id="apparition-12">GSD (cm/pixel) = largeur du capteur (mm) × altitude (m) × 100 ÷ (focale (mm) × largeur de l’image (pixels))</span>
         <div class="calcul">
-          <img class="image calcul-visuel apparition apparition-gauche" id="apparition-13" src="../images/img3.jpg" alt="Plan d’une parcelle survolée par un drone avec ses lignes de vol">
+          <img class="image calcul-visuel apparition apparition-gauche" id="apparition-13" src="../images/fosse.png" alt="Plan d’une parcelle survolée par un drone avec ses lignes de vol">
           <div class="bloc-reveal apparition apparition-droite" id="apparition-14">
             <form class="panneau-bleu" id="formulaire-mission" novalidate>
             <h3 class="panneau-titre">Paramètres du vol</h3>
@@ -160,10 +160,13 @@
         <div class="titre-bloc apparition" id="apparition-15">
           <h2 class="titre-section titre-centre" id="titre-video">La mission en vidéo</h2>
         </div>
-        <div class="zone-video apparition apparition-zoom" id="apparition-16">
-          <span class="video-bouton" aria-hidden="true"></span>
-          <p class="video-legende"><strong>Capsule vidéo : une mission de cartographie</strong><br>À réaliser par vos soins — plan de vol, décollage, points GPS</p>
+        <div class="conteneur-video" id="apparition-16">
+         <video class="zone-video apparition apparition-zoom" controls width="640" preload="auto">
+          <source src="../videos/v1.mp4" type="video/mp4" />
+        </video>
+          <p class="video-legende"><strong>Capsule vidéo : une mission de cartographie</strong> </p>
         </div>
+        
         <!--video -->
         <p class="bandeau-ressource apparition" id="apparition-17">Pour aller plus loin : 
           <a class="lien" href="https://opendronemap.org/" rel="noopener">OpenDroneMap</a>, logiciel libre de traitement d’images de drone, et l’article 
