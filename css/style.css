@@ -1256,6 +1256,77 @@ body {
   margin: 28px 0 0;
   font-size: 1.3rem;
 }
+
+
+.profil {
+  display: grid;
+  gap: 22px;
+  margin-top: 24px;
+}
+.profil-horizons {
+  display: flex;
+  flex-direction: column;
+  border: 3px solid #fff;
+  box-shadow: var(--ombre-carte);
+}
+.horizon {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 76px;
+  padding: 10px 16px;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  color: #fff;
+  cursor: pointer;
+  transition: padding-left 0.3s ease, filter 0.3s ease;
+}
+.horizon:hover {
+  padding-left: 30px;
+  filter: brightness(1.25);
+}
+.horizon-code {
+  font-size: 1.8rem;
+  font-weight: 800;
+  min-width: 2rem;
+}
+.horizon-profondeur {
+  margin-left: auto;
+  font-weight: 400;
+  font-size: 0.9rem;
+}
+.horizon-o { background: #2a1d12; }
+.horizon-a { background: #5a3a1e; }
+.horizon-b { background: #8f5826; }
+.horizon-c { background: #6f5e47; }
+.horizon-r { background: #555; }
+.actif {
+  outline: 4px solid var(--vert-vif);
+  outline-offset: -4px;
+}
+.panneau-blanc {
+  background: #fff;
+  color: var(--texte-sombre);
+  padding: 22px;
+  box-shadow: var(--ombre-carte);
+}
+.panneau-blanc-titre {
+  color: var(--marine);
+  margin-bottom: 8px;
+}
+.detail-terme {
+  font-weight: 800;
+  margin-top: 10px;
+  color: var(--marine);
+}
+.detail-animation {
+  animation: monte 0.5s ease both;
+}
+
 /* ===== FORMULAIRES ===== */
 .groupe-champs {
   display: grid;

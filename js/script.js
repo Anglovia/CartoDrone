@@ -607,3 +607,95 @@ if (formulaireContact) {
     confirmation.focus();            
   });
 }
+
+/* ===== PROFIL DE LA FOSSE (pages/fosse.html) ===== */
+const horizonsFosse = [
+  {
+    code: 'O',
+    nom: 'Horizon O — litière',
+    profondeur: '0 à 3 cm ',
+    aspect: 'Débris de feuilles et de tiges, peu ou pas décomposés, noirs à brun très foncé.',
+    role: 'Réserve de matière organique qui nourrit le sol. Souvent absent d’un champ labouré.',
+    racines: 'Radicelles très fines et champignons.'
+  },
+  {
+    code: 'A',
+    nom: 'Horizon A — horizon de surface',
+    profondeur: '3 à 25 cm ',
+    aspect: 'Brun foncé : la matière organique est mêlée aux particules minérales. Structure grumeleuse, meuble.',
+    role: 'Zone la plus vivante (vers de terre, microbes). Là se trouvent l’essentiel des éléments nutritifs assimilables et des racines.',
+    racines: 'Très nombreuses.'
+  },
+  {
+    code: 'B',
+    nom: 'Horizon B — horizon d’accumulation',
+    profondeur: '25 à 70 cm ',
+    aspect: 'Couleur plus vive (ocre, jaune ou rouge selon les oxydes de fer). Plus riche en argile, structure en blocs.',
+    role: 'Retient l’eau et les éléments entraînés depuis la surface. Sa texture et sa compacité conditionnent l’enracinement profond et le drainage.',
+    racines: 'Moins nombreuses ; elles suivent les fissures.'
+  },
+  {
+    code: 'C',
+    nom: 'Horizon C — roche-mère altérée',
+    profondeur: '70 à 110 cm ',
+    aspect: 'Matériau fragmenté, peu structuré, avec des morceaux de roche encore reconnaissables.',
+    role: 'Source minérale du sol : son altération libère lentement des éléments (potassium, phosphore…).',
+    racines: 'Rares.'
+  },
+  {
+    code: 'R',
+    nom: 'Horizon R — roche-mère',
+    profondeur: 'au-delà de 110 cm ',
+    aspect: 'Roche dure et saine, non altérée.',
+    role: 'Limite la profondeur utile du sol pour les racines.',
+    racines: 'Aucune.'
+  }
+];
+
+const listeHorizons = document.getElementById('liste-horizons');
+const detailHorizon = document.getElementById('detail-horizon');
+
+if (listeHorizons && detailHorizon) {
+  const boutonsHorizons = []; // on garde les boutons dans un tableau pas besoin de les rechercher
+
+  // remplit le panneau avec la description de l'horizon choisi
+  const afficherHorizon = (horizon) => {
+    detailHorizon.replaceChildren();
+    detailHorizon.appendChild(creerElement('h3', horizon.nom, 'panneau-blanc-titre'));
+    detailHorizon.appendChild(creerElement('p', 'Profondeur : ' + horizon.profondeur, 'detail-animation'));
+    [
+      ['Aspect', horizon.aspect],
+      ['Rôle', horizon.role],
+      ['Racines', horizon.racines]
+    ].forEach(([terme, definition]) => {
+      detailHorizon.appendChild(creerElement('p', terme, 'detail-terme'));
+      detailHorizon.appendChild(creerElement('p', definition, 'detail-animation'));
+    });
+  };
+
+  horizonsFosse.forEach((horizon, indice) => {
+    const bouton = document.createElement('button');
+    bouton.type = 'button';
+    bouton.className = 'horizon horizon-' + horizon.code.toLowerCase();
+    bouton.setAttribute('aria-pressed', 'false');
+    bouton.appendChild(creerElement('span', horizon.code, 'horizon-code'));
+    bouton.appendChild(creerElement('span', horizon.nom.split('— ')[1]));
+    bouton.appendChild(creerElement('span', horizon.profondeur, 'horizon-profondeur'));
+
+    bouton.addEventListener('click', () => {
+      boutonsHorizons.forEach((autre) => {
+        autre.classList.remove('actif');
+        autre.setAttribute('aria-pressed', 'false');
+      });
+      bouton.classList.add('actif');
+      bouton.setAttribute('aria-pressed', 'true');
+      afficherHorizon(horizon);
+    });
+
+    boutonsHorizons.push(bouton);
+    listeHorizons.appendChild(bouton);
+    if (indice === 0) {
+      bouton.click(); // l'horizon O est affiché au départ
+    }
+  });
+}
