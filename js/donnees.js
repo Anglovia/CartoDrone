@@ -52,6 +52,81 @@ const besoinsCultures = [
     textures: ["sablo-limoneuse", "limoneuse", "limono-argileuse"], // textures favorables
     aVerifier: true,                 // booléen : passez à false une fois les valeurs vérifiées
     source: "À compléter (fiche technique, cours AG4…)" // texte : d'où viennent ces valeurs
+  },
+  {
+    id: "manioc",
+    nom: "Manioc",
+    nomScientifique: "Manihot esculenta",
+    rendementVise: 15,              
+    phMin: 5,
+    phMax: 7,
+    azote: 60,
+    phosphore: 30,
+    potassium: 120,                  
+    matiereOrganiqueMin: 1.5,
+    textures: ["sableuse", "sablo-limoneuse", "limoneuse"],
+    aVerifier: true,
+    source: "Ordre de grandeur général (références FAO/IITA sur le manioc) à confirmer avec le formateur"
+  },
+  {
+    id: "igname",
+    nom: "Igname",
+    nomScientifique: "Dioscorea spp.",
+    rendementVise: 12,               
+    phMin: 5.5,
+    phMax: 7,
+    azote: 80,
+    phosphore: 40,
+    potassium: 100,
+    matiereOrganiqueMin: 2,
+    textures: ["sablo-limoneuse", "limoneuse"],
+    aVerifier: true,
+    source: "Ordre de grandeur général (références IITA sur l'igname)  à confirmer avec le formateur"
+  },
+  {
+    id: "arachide",
+    nom: "Arachide",
+    nomScientifique: "Arachis hypogaea",
+    rendementVise: 1.5,              
+    phMin: 5.5,
+    phMax: 7,
+    azote: 20,                       
+    phosphore: 40,
+    potassium: 50,
+    matiereOrganiqueMin: 1,
+    textures: ["sableuse", "sablo-limoneuse"],
+    aVerifier: true,
+    source: "Ordre de grandeur général (références agronomiques sur les légumineuses)  à confirmer avec le formateur"
+  },
+  {
+    id: "riz-pluvial",
+    nom: "Riz pluvial",
+    nomScientifique: "Oryza sativa",
+    rendementVise: 3,                
+    phMin: 5,
+    phMax: 6.5,
+    azote: 90,
+    phosphore: 30,
+    potassium: 40,
+    matiereOrganiqueMin: 2,
+    textures: ["sablo-limoneuse", "limoneuse", "limono-argileuse"],
+    aVerifier: true,
+    source: "Ordre de grandeur général (références AfricaRice)  à confirmer avec le formateur"
+  },
+  {
+    id: "tomate",
+    nom: "Tomate",
+    nomScientifique: "Solanum lycopersicum",
+    rendementVise: 30,               
+    phMin: 5.5,
+    phMax: 7,
+    azote: 120,
+    phosphore: 60,
+    potassium: 180,
+    matiereOrganiqueMin: 2.5,
+    textures: ["sablo-limoneuse", "limoneuse", "limono-argileuse"],
+    aVerifier: true,
+    source: "Ordre de grandeur général (références maraîchage tropical)  à confirmer avec le formateur"
   }
 
   // TODO : ajoutez vos cultures ici, avec exactement les mêmes champs et les mêmes unités.

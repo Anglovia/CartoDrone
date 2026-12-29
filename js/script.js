@@ -154,7 +154,7 @@ if (formulaireConversion && resultatConversion) {
       return;
     }
 
-    // Le facteur de l'oxyde : P → P2O5 = 2,29 ; K → K2O = 1,205 ; azote inchangé.
+    // le facteur de l'oxyde : P → P2O5 = 2,29 ; K → K2O = 1,205 ; azote inchangé.
     const facteur = Number(champElement.value);
     const masseTerre = masseTerreParHectare(profondeur, densite);
     // 1 mg/kg × 1 t de terre = 1 g ; donc kg/ha = mg/kg × masse (t/ha) / 1000
@@ -173,7 +173,261 @@ if (formulaireConversion && resultatConversion) {
 }
 
 // ===== OUTIL DE RECOMMANDATION (pages/recommandation.html) =====
+const formulaireReco = document.getElementById('formulaire-reco');
+const zoneResultat = document.getElementById('resultat-reco');
 
+// les trois éléments comparés avec leur unité 
+const elementsNutritifs = [
+  { cle: 'azote', nom: 'Azote (N)', unite: 'kg N/ha' },
+  { cle: 'phosphore', nom: 'Phosphore (P₂O₅)', unite: 'kg P₂O₅/ha' },
+  { cle: 'potassium', nom: 'Potassium (K₂O)', unite: 'kg K₂O/ha' }
+];
+
+if (formulaireReco && zoneResultat && typeof besoinsCultures !== 'undefined' && typeof analyseSol !== 'undefined') {
+  const champCulture = document.getElementById('reco-culture');
+  // chaque donnée du sol a son champ
+  const idsSol = {
+    surfaceHa: 'sol-surface',
+    profondeurCm: 'sol-profondeur',
+    densiteApparente: 'sol-densite',
+    ph: 'sol-ph',
+    azote: 'sol-azote',
+    phosphore: 'sol-phosphore',
+    potassium: 'sol-potassium',
+    matiereOrganique: 'sol-mo',
+    texture: 'sol-texture'
+  };
+  const champsSol = {};
+  Object.keys(idsSol).forEach((cle) => {
+    champsSol[cle] = document.getElementById(idsSol[cle]);
+  });
+
+
+  // liste déroulante des cultures construite depuis le tableau de donnees.js
+  besoinsCultures.forEach((culture) => {
+    const option = creerElement('option', culture.nom + ' (' + culture.nomScientifique + ')', 'option-liste');
+    option.value = culture.id;
+    champCulture.appendChild(option);
+  });
+
+  // pré-remplit les champs avec nos analyses les valeurs null restent vides
+  let champsManquants = 0;
+  Object.keys(champsSol).forEach((cle) => {
+    if (analyseSol[cle] === null || analyseSol[cle] === undefined) {
+      champsManquants += 1;
+    } else {
+      champsSol[cle].value = String(analyseSol[cle]);
+    }
+  });
+  
+
+  // lit et contrôle tous les champs du sol renvoie null s'il y a une erreur
+  const lireSol = () => {
+    const sol = {};
+    let valide = true;
+    const regles = {
+      surfaceHa: { min: 0.0001, max: 100000, message: 'Surface en hectares, supérieure à 0.' },
+      profondeurCm: { min: 1, max: 200, message: 'Profondeur entre 1 et 200 cm.' },
+      densiteApparente: { min: 0.8, max: 2, message: 'Densité entre 0,8 et 2 t/m³.' },
+      ph: { min: 0, max: 14, message: 'pH entre 0 et 14.' },
+      azote: { min: 0, max: 100000, message: 'Quantité positive ou nulle, en kg/ha.' },
+      phosphore: { min: 0, max: 100000, message: 'Quantité positive ou nulle, en kg/ha.' },
+      potassium: { min: 0, max: 100000, message: 'Quantité positive ou nulle, en kg/ha.' },
+      matiereOrganique: { min: 0, max: 100, message: 'Pourcentage entre 0 et 100.' }
+    };
+    Object.keys(regles).forEach((cle) => {
+      const valeur = lireNombre(champsSol[cle]);
+      const regle = regles[cle];
+      const erreur = Number.isNaN(valeur) || valeur < regle.min || valeur > regle.max;
+      signalerErreur(champsSol[cle], erreur ? regle.message : '');
+      if (erreur) {
+        valide = false;
+      }
+      sol[cle] = valeur;
+    });
+    sol.texture = champsSol.texture.value;
+    signalerErreur(champsSol.texture, sol.texture === '' ? 'Choisissez une texture.' : '');
+    if (sol.texture === '') {
+      valide = false;
+    }
+    return valide ? sol : null;
+  };
+
+  // compare la culture au sol  renvoie le verdict et la liste des raisons
+  const evaluerCulture = (culture, sol) => {
+    const raisons = [];
+
+    // pH : à plus d'une unité de la plage tolérée, la correction n'est pas réaliste.
+    if (sol.ph >= culture.phMin && sol.ph <= culture.phMax) {
+      raisons.push({ niveau: 'ok', texte: 'pH ' + formaterNombre(sol.ph) + ' : dans la plage tolérée (' + formaterNombre(culture.phMin) + ' à ' + formaterNombre(culture.phMax) + ').' });
+    } else {
+      const ecart = sol.ph < culture.phMin ? culture.phMin - sol.ph : sol.ph - culture.phMax;
+      const corrige = sol.ph < culture.phMin ? 'un chaulage (apport de calcaire) pourrait le relever' : 'un apport de matière organique ou de soufre pourrait le baisser';
+      if (ecart <= 1) {
+        raisons.push({ niveau: 'attention', texte: 'pH ' + formaterNombre(sol.ph) + ' : en dehors de la plage tolérée (' + formaterNombre(culture.phMin) + ' à ' + formaterNombre(culture.phMax) + '), mais l’écart est limité : ' + corrige + '.' });
+      } else {
+        raisons.push({ niveau: 'bloquant', texte: 'pH ' + formaterNombre(sol.ph) + ' : trop éloigné de la plage tolérée (' + formaterNombre(culture.phMin) + ' à ' + formaterNombre(culture.phMax) + ') pour être corrigé de façon réaliste.' });
+      }
+    }
+
+    // texture on ne change pas la texture d'un champ
+    if (culture.textures.includes(sol.texture)) {
+      raisons.push({ niveau: 'ok', texte: 'Texture ' + sol.texture + ' : favorable à cette culture.' });
+    } else {
+      raisons.push({ niveau: 'bloquant', texte: 'Texture ' + sol.texture + ' : peu adaptée (textures favorables : ' + culture.textures.join(', ') + '). La texture ne se corrige pas.' });
+    }
+
+    // matière organique
+    if (sol.matiereOrganique >= culture.matiereOrganiqueMin) {
+      raisons.push({ niveau: 'ok', texte: 'Matière organique ' + formaterNombre(sol.matiereOrganique) + ' % : suffisante (minimum ' + formaterNombre(culture.matiereOrganiqueMin) + ' %).' });
+    } else {
+      raisons.push({ niveau: 'attention', texte: 'Matière organique ' + formaterNombre(sol.matiereOrganique) + ' % : inférieure au minimum de ' + formaterNombre(culture.matiereOrganiqueMin) + ' %, à compenser par un apport de compost ou de fumier.' });
+    }
+
+    let verdict = 'favorable';
+    if (raisons.some((raison) => raison.niveau === 'bloquant')) {
+      verdict = 'deconseillee';
+    } else if (raisons.some((raison) => raison.niveau === 'attention')) {
+      verdict = 'conditions';
+    }
+    return { verdict, raisons };
+  };
+
+  // calcule ce qu'il faut ajouter besoin de la culture  quantité déjà présente (jamais négatif)
+  const calculerApports = (culture, sol) => {
+    const elements = elementsNutritifs.map((element) => {
+      const parHa = Math.max(0, culture[element.cle] - sol[element.cle]);
+      return {
+        nom: element.nom,
+        unite: element.unite,
+        besoin: culture[element.cle],
+        present: sol[element.cle],
+        parHa,
+        parcelle: parHa * sol.surfaceHa
+      };
+    });
+
+    // matière organique pourcentage manquant × masse de terre de l'hectare
+    const manqueMO = Math.max(0, culture.matiereOrganiqueMin - sol.matiereOrganique);
+    const masseTerre = masseTerreParHectare(sol.profondeurCm, sol.densiteApparente); // t/ha
+    const moParHa = (manqueMO / 100) * masseTerre * 1000; // kg/ha
+    return {
+      elements,
+      matiereOrganique: { manque: manqueMO, parHa: moParHa, parcelle: moParHa * sol.surfaceHa },
+      masseTerre
+    };
+  };
+
+  const libellesVerdict = {
+    favorable: ['Culture favorable', 'Les conditions du sol conviennent. Il reste à compenser les éventuels manques en éléments nutritifs.'],
+    conditions: ['Culture possible sous conditions', 'La culture peut réussir si vous corrigez les points signalés ci-dessous.'],
+    deconseillee: ['Culture déconseillée', 'Au moins un facteur du sol ne peut pas être corrigé de façon réaliste.']
+  };
+
+  // cellule de tableau en-tête ou donnée avec la bonne classe
+  const creerCellule = (balise, texte, classe) => {
+    const cellule = creerElement(balise, texte, classe);
+    if (balise === 'th') {
+      cellule.scope = classe === 'tableau-entete' ? 'col' : 'row';
+    }
+    return cellule;
+  };
+
+  // construit le tableau à apporter  avec des cellules en textContent
+  const construireTableau = (apports, sol, culture) => {
+    const enveloppe = creerElement('div', '', 'zone-defilante');
+    enveloppe.tabIndex = 0;
+    enveloppe.setAttribute('role', 'region');
+    enveloppe.setAttribute('aria-label', 'Quantités à apporter');
+    const tableau = creerElement('table', '', 'tableau');
+    tableau.appendChild(creerElement('caption', 'Quantités à apporter (parcelle de ' + formaterNombre(sol.surfaceHa, 2) + ' ha)', 'tableau-legende'));
+
+    const teteTableau = document.createElement('thead');
+    const ligneEntete = creerElement('tr', '', 'tableau-ligne');
+    ['Élément', 'Besoin de la culture', 'Déjà dans le sol', 'À apporter par hectare', 'À apporter pour la parcelle'].forEach((titre) => {
+      ligneEntete.appendChild(creerCellule('th', titre, 'tableau-entete'));
+    });
+    teteTableau.appendChild(ligneEntete);
+    tableau.appendChild(teteTableau);
+
+    const corps = document.createElement('tbody');
+    apports.elements.forEach((element) => {
+      const ligne = creerElement('tr', '', 'tableau-ligne');
+      ligne.appendChild(creerCellule('th', element.nom, 'tableau-titre-ligne'));
+      ligne.appendChild(creerCellule('td', formaterNombre(element.besoin) + ' ' + element.unite, 'tableau-cellule'));
+      ligne.appendChild(creerCellule('td', formaterNombre(element.present) + ' ' + element.unite, 'tableau-cellule'));
+      ligne.appendChild(creerCellule('td', element.parHa === 0 ? 'Rien à ajouter' : formaterNombre(element.parHa) + ' ' + element.unite, 'tableau-cellule'));
+      ligne.appendChild(creerCellule('td', element.parcelle === 0 ? 'Rien à ajouter' : formaterNombre(element.parcelle) + ' ' + element.unite.replace('/ha', ''), 'tableau-cellule'));
+      corps.appendChild(ligne);
+    });
+
+    const ligneMO = creerElement('tr', '', 'tableau-ligne');
+    ligneMO.appendChild(creerCellule('th', 'Matière organique', 'tableau-titre-ligne'));
+    ligneMO.appendChild(creerCellule('td', 'Au moins ' + formaterNombre(culture.matiereOrganiqueMin) + ' %', 'tableau-cellule'));
+    ligneMO.appendChild(creerCellule('td', formaterNombre(sol.matiereOrganique) + ' %', 'tableau-cellule'));
+    ligneMO.appendChild(creerCellule('td', apports.matiereOrganique.parHa === 0 ? 'Rien à ajouter' : formaterNombre(apports.matiereOrganique.parHa, 0) + ' kg MO/ha', 'tableau-cellule'));
+    ligneMO.appendChild(creerCellule('td', apports.matiereOrganique.parcelle === 0 ? 'Rien à ajouter' : formaterNombre(apports.matiereOrganique.parcelle, 0) + ' kg MO', 'tableau-cellule'));
+    corps.appendChild(ligneMO);
+
+    tableau.appendChild(corps);
+    enveloppe.appendChild(tableau);
+    return enveloppe;
+  };
+
+  const afficherResultat = (culture, sol, evaluation, apports) => {
+    zoneResultat.replaceChildren();
+
+    const [titre, phrase] = libellesVerdict[evaluation.verdict];
+    const verdict = creerElement('div', '', 'verdict verdict-' + evaluation.verdict);
+    verdict.appendChild(creerElement('h3', titre + ' : ' + culture.nom, 'verdict-titre'));
+    verdict.appendChild(creerElement('p', phrase));
+    zoneResultat.appendChild(verdict);
+
+    const raisons = creerElement('ul', '', 'liste-raisons');
+    evaluation.raisons.forEach((raison, indice) => {
+      raisons.appendChild(creerElement('li', raison.texte, 'raison raison-' + raison.niveau + ' raison-' + (indice + 1)));
+    });
+    zoneResultat.appendChild(raisons);
+
+    zoneResultat.appendChild(creerElement('h3', 'Éléments à ajouter', 'resultat-titre'));
+    zoneResultat.appendChild(construireTableau(apports, sol, culture));
+
+    zoneResultat.appendChild(creerElement(
+      'p',
+      'La matière organique est exprimée en kg de matière organique pure : un compost ou un fumier n’en contient qu’une partie, il en faut donc davantage. Rendement visé pour ' + culture.nom.toLowerCase() + ' : ' + formaterNombre(culture.rendementVise) + ' t/ha.',
+      'note'
+    ));
+
+    if (culture.aVerifier) {
+      zoneResultat.appendChild(creerElement('p', 'Attention : les besoins de cette culture sont encore à vérifier. Source : ' + culture.source, 'note'));
+    } else {
+      zoneResultat.appendChild(creerElement('p', 'Source des besoins : ' + culture.source, 'note'));
+    }
+  };
+
+  formulaireReco.addEventListener('submit', (evenement) => {
+    evenement.preventDefault();
+    const alerte = document.getElementById('alerte-reco');
+    alerte.replaceChildren();
+
+    const culture = besoinsCultures.find((element) => element.id === champCulture.value);
+    signalerErreur(champCulture, culture ? '' : 'Choisissez une culture.');
+    const sol = lireSol();
+
+    if (!culture || !sol) {
+      zoneResultat.replaceChildren();
+      alerte.appendChild(creerElement('p', 'Le formulaire contient des erreurs : corrigez les champs signalés.', 'alerte-formulaire'));
+      focaliserPremiereErreur(['reco-culture'].concat(Object.values(idsSol)));
+      return;
+    }
+
+    const evaluation = evaluerCulture(culture, sol);
+    const apports = calculerApports(culture, sol);
+    afficherResultat(culture, sol, evaluation, apports);
+    zoneResultat.focus();
+
+  });
+}
 
 // ===== FORMULAIRE DE CONTACT (pages/contact.html) =====
 

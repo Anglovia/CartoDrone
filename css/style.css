@@ -1194,6 +1194,68 @@ body {
   font-size: 1.3rem;
   color: var(--bleu);
 }
+
+.verdict {
+  padding: 24px;
+  color: #fff;
+  box-shadow: var(--ombre-carte);
+  animation: monte 0.6s ease both;
+}
+.verdict-titre {
+  margin: 0 0 8px;
+  font-size: 1.5rem;
+}
+.verdict-favorable { 
+  background: var(--vert-ok); 
+}
+.verdict-conditions { 
+  background: var(--orange); 
+}
+.verdict-deconseillee {
+  background: var(--rouge); 
+}
+
+.liste-raisons {
+  list-style: none;
+  margin-top: 14px;
+  background: #fff;
+  color: var(--texte-sombre);
+  box-shadow: var(--ombre-carte);
+}
+.raison {
+  position: relative;
+  padding: 12px 16px 12px 46px;
+  border-bottom: 1px solid #dfe3ee;
+  animation: glisse-droite 0.5s ease both;
+}
+.raison::before {
+  position: absolute;
+  left: 16px;
+  top: 12px;
+  font-weight: 800;
+}
+.raison-ok::before { 
+  content: "✅"; 
+  color: var(--vert-ok); 
+}
+.raison-attention::before { 
+  content: "❗"; 
+  color: var(--orange); 
+}
+.raison-bloquant::before { 
+  content: "❌"; 
+  color: var(--rouge); 
+}
+.raison-2 { 
+  animation-delay: 0.1s; 
+}
+.raison-3 { 
+  animation-delay: 0.2s; 
+}
+.resultat-titre {
+  margin: 28px 0 0;
+  font-size: 1.3rem;
+}
 /* ===== FORMULAIRES ===== */
 .groupe-champs {
   display: grid;
