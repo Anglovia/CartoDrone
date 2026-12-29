@@ -122,7 +122,55 @@ if (formulaireMission && resultatMission) {
   });
 }
 
+// convertisseur mg/kg en kg/ha
 
+// masse de terre d'un hectare egale 10 000 m² × profondeur (m) × densité (t/m³).
+function masseTerreParHectare(profondeurCm, densiteApparente) {
+  return 10000 * (profondeurCm / 100) * densiteApparente;
+}
+const formulaireConversion = document.getElementById('formulaire-conversion');
+const resultatConversion = document.getElementById('resultat-conversion');
+
+if (formulaireConversion && resultatConversion) {
+  formulaireConversion.addEventListener('submit', (evenement) => {
+    evenement.preventDefault();
+    const champTeneur = document.getElementById('conv-teneur');
+    const champProfondeur = document.getElementById('conv-profondeur');
+    const champDensite = document.getElementById('conv-densite');
+    const champElement = document.getElementById('conv-element');
+
+    const teneur = lireNombre(champTeneur);
+    const profondeur = lireNombre(champProfondeur);
+    const densite = lireNombre(champDensite);
+
+    const erreurTeneur = Number.isNaN(teneur) || teneur < 0;
+    const erreurProfondeur = Number.isNaN(profondeur) || profondeur <= 0;
+    const erreurDensite = Number.isNaN(densite) || densite < 0.8 || densite > 2;
+    signalerErreur(champTeneur, erreurTeneur ? 'Saisissez une teneur positive ou nulle.' : '');
+    signalerErreur(champProfondeur, erreurProfondeur ? 'Saisissez une profondeur positive.' : '');
+    signalerErreur(champDensite, erreurDensite ? 'Densité attendue entre 0,8 et 2 t/m³.' : '');
+    if (erreurTeneur || erreurProfondeur || erreurDensite) {
+      resultatConversion.replaceChildren();
+      return;
+    }
+
+    // Le facteur de l'oxyde : P → P2O5 = 2,29 ; K → K2O = 1,205 ; azote inchangé.
+    const facteur = Number(champElement.value);
+    const masseTerre = masseTerreParHectare(profondeur, densite);
+    // 1 mg/kg × 1 t de terre = 1 g ; donc kg/ha = mg/kg × masse (t/ha) / 1000
+    const kgParHa = (teneur * masseTerre / 1000) * facteur;
+
+    resultatConversion.replaceChildren();
+    const bloc = creerElement('div', '', 'resultat-calcul');
+    const ligne1 = creerElement('p', 'Masse de terre analysée : ');
+    ligne1.appendChild(creerElement('strong', formaterNombre(masseTerre, 0) + ' t/ha', 'resultat-valeur'));
+    const ligne2 = creerElement('p', 'Quantité dans le sol : ');
+    ligne2.appendChild(creerElement('strong', formaterNombre(kgParHa, 1) + ' kg/ha', 'resultat-valeur'));
+    bloc.appendChild(ligne1);
+    bloc.appendChild(ligne2);
+    resultatConversion.appendChild(bloc);
+  });
+}
 
 // ===== OUTIL DE RECOMMANDATION (pages/recommandation.html) =====
 
