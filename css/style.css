@@ -1181,7 +1181,19 @@ body {
   transform-origin: left;
   transform: scaleX(var(--avancement, 0));
 }
+.resultat-calcul {
+  margin-top: 20px;
+  padding: 18px 20px;
+  background: #fff;
+  color: var(--marine);
+  font-size: 1.05rem;
+  animation: monte 0.5s ease both;
+}
 
+.resultat-valeur {
+  font-size: 1.3rem;
+  color: var(--bleu);
+}
 /* ===== FORMULAIRES ===== */
 .groupe-champs {
   display: grid;

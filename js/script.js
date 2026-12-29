@@ -64,6 +64,64 @@ window.addEventListener('scroll', mettreAJourDefilement, { passive: true });
 mettreAJourDefilement();
 
 
+// formulaire de calcule de la mition du drone 
+function formaterNombre(nombre, decimales = 1) {
+  return nombre.toLocaleString({ maximumFractionDigits: decimales });
+}
+
+const formulaireMission = document.getElementById('formulaire-mission');
+const resultatMission = document.getElementById('resultat-mission');
+
+if (formulaireMission && resultatMission) {
+  formulaireMission.addEventListener('submit', (evenement) => {
+    evenement.preventDefault();
+    const idsMission = ['mission-altitude', 'mission-focale', 'mission-capteur', 'mission-largeur-px', 'mission-hauteur-px', 'mission-rec-long', 'mission-rec-lat'];
+    const champs = {};
+    idsMission.forEach((id) => {
+      champs[id] = document.getElementById(id);
+    });
+
+    let valide = true;
+    idsMission.forEach((id) => {
+      const valeur = lireNombre(champs[id]);
+      const maximum = id.includes('rec') ? 95 : Infinity;
+      const erreur = Number.isNaN(valeur) || valeur <= 0 || valeur > maximum;
+      signalerErreur(champs[id], erreur ? 'Saisissez un nombre positif' + (maximum < Infinity ? ' (95 au plus).' : '.') : '');
+      if (erreur) {
+        valide = false;
+      }
+    });
+    if (!valide) {
+      resultatMission.replaceChildren();
+      return;
+    }
+
+    const altitude = lireNombre(champs['mission-altitude']);
+    const largeurPx = lireNombre(champs['mission-largeur-px']);
+    const hauteurPx = lireNombre(champs['mission-hauteur-px']);
+    // GSD (cm/pixel) = largeur capteur (mm) × altitude (m) × 100 / (focale (mm) × largeur image (px))
+    const gsd = (lireNombre(champs['mission-capteur']) * altitude * 100) / (lireNombre(champs['mission-focale']) * largeurPx);
+    const empriseLargeur = (gsd * largeurPx) / 100;
+    const empriseHauteur = (gsd * hauteurPx) / 100;
+    const espacementLignes = empriseLargeur * (1 - lireNombre(champs['mission-rec-lat']) / 100);
+    const espacementPhotos = empriseHauteur * (1 - lireNombre(champs['mission-rec-long']) / 100);
+
+    resultatMission.replaceChildren();
+    const bloc = creerElement('div', '', 'resultat-calcul');
+    [
+      ['Résolution au sol (GSD) : ', formaterNombre(gsd, 2) + ' cm/pixel'],
+      ['Emprise d’une photo au sol : ', formaterNombre(empriseLargeur, 0) + ' m × ' + formaterNombre(empriseHauteur, 0) + ' m'],
+      ['Écart entre deux lignes de vol : ', formaterNombre(espacementLignes, 1) + ' m'],
+      ['Distance entre deux photos : ', formaterNombre(espacementPhotos, 1) + ' m']
+    ].forEach(([intitule, valeur]) => {
+      const ligne = creerElement('p', intitule);
+      ligne.appendChild(creerElement('strong', valeur, 'resultat-valeur'));
+      bloc.appendChild(ligne);
+    });
+    resultatMission.appendChild(bloc);
+  });
+}
+
 
 
 // ===== OUTIL DE RECOMMANDATION (pages/recommandation.html) =====
